@@ -1,68 +1,66 @@
-import { ArrowRight } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-import { posts } from '@/content/posts';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { getPosts } from '@/lib/blog';
 import { formatDate } from '@/lib/utils';
 
-import { Reveal } from './reveal';
-
-export function BlogSection() {
-  const t = useTranslations('blog');
-  const locale = useLocale() as Locale;
-  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-
+export async function ArticleList({ limit }: { limit?: number }) {
+  const Title = limit ? 'h3' : 'h2';
+  const [t, lang, ordered] = await Promise.all([
+    getTranslations('blog'),
+    getLocale(),
+    getPosts(),
+  ]);
+  const locale = lang as Locale;
   return (
-    <section id="blog" className="scroll-mt-20">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <Reveal className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-title text-ink font-extrabold">{t('title')}</h2>
-            <p className="text-lede text-muted mt-4 max-w-[58ch]">
-              {t('intro')}
-            </p>
-          </div>
+    <div className="mt-10 divide-y border-y">
+      {ordered.slice(0, limit).map((post) => (
+        <article key={post.slug}>
           <Link
-            href="/blog"
-            className="group text-body text-primary hover:text-primary-strong inline-flex items-center gap-2 font-semibold transition-colors"
+            href={'/blog/' + post.slug}
+            className="group grid gap-4 py-8 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:gap-8 md:py-10"
           >
-            {t('allPosts')}
-            <ArrowRight
-              className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+            <div className="text-small text-muted flex gap-4 md:mt-1 md:flex-col md:gap-1">
+              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+              <p>{t('readingTime', { minutes: post.readingMinutes })}</p>
+            </div>
+            <div>
+              <Title className="text-heading group-hover:text-primary max-w-[44ch] font-medium transition-colors">
+                {post.title[locale]}
+              </Title>
+              <p className="text-body text-muted mt-3 max-w-[68ch]">
+                {post.description[locale]}
+              </p>
+            </div>
+            <ArrowUpRight
+              className="group-hover:text-primary mt-1 hidden size-6 md:block"
               aria-hidden
             />
           </Link>
-        </Reveal>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-        <div className="divide-line border-line mt-10 divide-y border-y md:mt-14">
-          {latest.map((post, index) => (
-            <Reveal key={post.slug} delay={index * 90}>
-              <article>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group grid gap-2 py-8 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8"
-                >
-                  <p className="text-label text-muted font-mono">
-                    {formatDate(post.date, locale)}
-                  </p>
-                  <div>
-                    <h3 className="text-heading text-ink group-hover:text-primary font-bold transition-colors duration-200">
-                      {post.title[locale]}
-                    </h3>
-                    <p className="text-body text-muted mt-2 max-w-[65ch]">
-                      {post.description[locale]}
-                    </p>
-                  </div>
-                  <p className="text-label text-muted font-mono">
-                    {t('readingTime', { minutes: post.readingMinutes })}
-                  </p>
-                </Link>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+export function BlogSection() {
+  const t = useTranslations('blog');
+  return (
+    <section id="blog" className="wrap section-space">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-title font-semibold">{t('title')}</h2>
+        <Link
+          href="/blog"
+          className="hover:text-primary text-small inline-flex items-center gap-2 font-medium"
+        >
+          {t('allPosts')}
+          <ArrowRight size={18} aria-hidden />
+        </Link>
       </div>
+      <ArticleList limit={3} />
     </section>
   );
 }

@@ -1,90 +1,110 @@
 {
   "meta": {
-    "title": "Renan Oliveira — Tech Lead & Senior Full Stack Developer",
-    "description": "I build systems that can't go down: ports running 24/7, stadium gates handling 80k tickets, World Cup-scale campaigns. Tech Lead and senior full stack developer — available for contracts.",
-    "blogTitle": "Blog — Renan Oliveira",
-    "blogDescription": "Technical articles on mission-critical systems, computer vision, event-driven architecture, and whatever else is holding production together."
+    "description": "Forward Deployed Engineer (FDE) and creator of PLCWare. I connect AI agents to Siemens TIA Portal and automate port operations with computer vision.",
+    "blogTitle": "Articles on AI, automation and software engineering",
+    "blogDescription": "Renan Oliveira explains how to program PLCs with AI, read truck plates with OCR and handle ticketing at scale.",
+    "specialty": "AI for Industrial Automation"
   },
   "nav": {
-    "cases": "Proof",
-    "stack": "Arsenal",
+    "cases": "Projects",
+    "stack": "About",
     "blog": "Blog",
     "contact": "Contact",
     "skipToContent": "Skip to content",
     "toggleTheme": "Toggle theme",
     "switchToEnglish": "Mudar para Português",
-    "menu": "Menu"
+    "menu": "Menu",
+    "home": "Home"
   },
   "hero": {
-    "status": "Available for contracts",
-    "titleA": "I build systems",
-    "titleB": "that can't go down.",
-    "lede": "Tech Lead and senior full stack developer. Ports running 24/7, stadiums with 80,000 people, World Cup-scale campaigns — when going down is not an option, the code is mine.",
-    "clientsLabel": "Companies that trusted my code:",
+    "status": "Available for new projects",
+    "lede": "I use computer vision to automate truck entry at three port terminals in Bahia, Brazil. I built <product>PLCWare</product> to help engineers program PLCs in plain language.",
     "ctaPrimary": "Let's talk",
-    "ctaSecondary": "See the proof",
-    "uptimeLabel": "uptime: renan.exe — {years} years writing code, zero intention of stopping"
+    "ctaSecondary": "View projects",
+    "clientsLabel": "Companies I’ve worked with",
+    "clientLink": "View project for {client}",
+    "lineOne": "AI automation for",
+    "lineTwo": "ports and factories.",
+    "desk": "Explore my desk",
+    "lamp": "Switch the desk lamp on or off",
+    "notebook": "My notebook",
+    "reading": "Read articles about software in production"
   },
   "cases": {
-    "title": "Proof it works",
-    "intro": "Less \"passionate about technology\", more production numbers. Four real operations my code keeps — or kept — standing.",
+    "title": "Selected projects",
+    "grid": "Grid view",
+    "list": "List view",
+    "back": "All projects",
     "role": "My role",
-    "stack": "Tools of the trade",
-    "flagship": "flagship case"
+    "stack": "Technology",
+    "work": "My contribution",
+    "next": "Next project",
+    "contact": "Let’s talk"
+  },
+  "plcware": {
+    "label": "My product",
+    "description": "PLCWare connects AI agents to Siemens TIA Portal. Engineers describe what a machine should do, review the generated logic and decide when to send it to the programmable logic controller (PLC).",
+    "reach": "I now license PLCWare to engineers around the world who use it in their industrial automation projects.",
+    "visit": "Explore PLCWare",
+    "guide": "PLC programming with AI"
   },
   "arsenal": {
-    "title": "Full stack, all the way down",
-    "intro": "\"Full stack\" here is not a figure of speech. Versatility is how I deliver systems that don't fall over: if the problem crosses layers, I cross them too.",
-    "architecture": "All of it held together with Clean Architecture, DDD, SOLID and Design Patterns — because 3am heroics look great in movies, not in production.",
-    "bio": "Writing code since 2009. Serving enterprise clients since 2021, and in 2022 I founded Nextech Digital Solutions, where I lead architecture and development for mission-critical operations. Based in Três Rios, Brazil, working worldwide — timezones are a detail, production never sleeps anyway."
+    "title": "About me",
+    "intro": "I like seeing what happens when code leaves the screen. A gate opens for a truck. A turnstile lets a fan into a stadium.",
+    "bio": "I’m a software engineer. I work alongside the people who use these systems every day, from the first architecture decisions through deployment. I’ve been writing code since 2009 and working with enterprise clients since 2021. In 2022, I founded Nextech Digital Solutions. I work with teams in Brazil and abroad from Três Rios, Rio de Janeiro.",
+    "stack": "Technologies I use"
   },
   "blog": {
-    "title": "Things I learned keeping production alive",
-    "intro": "Technical articles straight from the trenches. No todo-list tutorials.",
-    "readMore": "Read article",
+    "title": "Articles",
+    "intro": "How I use AI for industrial automation, computer vision at ports and distributed software for large events.",
     "readingTime": "{minutes} min read",
-    "backToBlog": "Back to blog",
-    "backToHome": "Back home",
+    "backToBlog": "Back to the blog",
     "publishedAt": "Published on",
-    "allPosts": "All articles"
+    "allPosts": "All articles",
+    "project": "Related project",
+    "references": "Technical references",
+    "signal": {
+      "title": "Simulate eight PLC scans",
+      "hint": "Toggle each scan between 0 and 1. The sensor starts at 0.",
+      "cycle": "Sensor active on scan {index}",
+      "high": "High scans",
+      "edges": "Rising edges",
+      "reset": "Reset example"
+    }
   },
   "contact": {
-    "title": "Let's build something that doesn't go down?",
-    "intro": "Tell me about your project, your team, or your production problem. I reply within 24h — usually much faster, because unread notifications bother me.",
-    "nameLabel": "Your name",
-    "namePlaceholder": "What should I call you?",
-    "emailLabel": "Your email",
+    "title": "Let’s talk",
+    "intro": "What problem are you trying to solve? Tell me how your system works today and what needs to change. I’ll get back to you within 24 hours.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
     "emailPlaceholder": "you@company.com",
     "companyLabel": "Company (optional)",
-    "companyPlaceholder": "Where the magic happens",
+    "companyPlaceholder": "Company name",
     "messageLabel": "Message",
-    "messagePlaceholder": "Project, context, deadline, challenge — the more detail, the better my answer.",
+    "messagePlaceholder": "How can I help?",
     "submit": "Send message",
     "submitting": "Sending…",
-    "successTitle": "Message sent! 🚀",
-    "successBody": "It landed safely on my side. I'll get back to you within 24h — meanwhile, this site keeps an eye on production for me.",
-    "sendAnother": "Send another",
-    "errorGeneric": "The send failed — and yes, the irony of a broken form on a website about systems that don't go down is not lost on me. Try again or email me directly.",
-    "orDirect": "Prefer a direct channel?",
+    "successTitle": "Message sent",
+    "successBody": "Thanks for reaching out. I’ll reply within 24 hours.",
+    "sendAnother": "Send another message",
+    "errorGeneric": "Your message couldn’t be delivered. Please try again or email me below.",
     "validation": {
-      "nameRequired": "Hard to start a conversation without a name.",
-      "emailInvalid": "That email doesn't look valid — mind checking?",
-      "messageTooShort": "Give me at least 10 characters of context."
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid email address.",
+      "messageTooShort": "Write at least 10 characters."
     }
   },
   "footer": {
-    "builtWith": "Built with Next.js, coffee, and the stubbornness of someone who doesn't accept downtime.",
-    "sourceHint": "Curious? This site's code is on GitHub.",
-    "rights": "All rights reserved."
+    "top": "Back to top",
+    "sourceHint": "Source code"
   },
   "notFound": {
-    "title": "404 — this page went down.",
-    "body": "The irony is not lost on me: the systems-that-never-go-down guy has a page that doesn't exist. In my defense, this route was never in the SLA.",
-    "cta": "Back to what works"
+    "title": "Page not found",
+    "body": "Check the address or return to the home page.",
+    "cta": "Back home"
   },
   "party": {
-    "toast": "PARTY MODE ACTIVATED 🎉 (↑↑↓↓←→←→BA — you know the classics)",
-    "hint": "psst: ↑↑↓↓←→←→BA",
-    "awayTitle": "come back! the deploy passed 🎉"
+    "toast": "PARTY MODE ACTIVATED 🎉 (↑↑↓↓←→←→BA — you know the classics)"
   }
 }

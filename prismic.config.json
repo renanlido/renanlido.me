@@ -1,6 +1,5 @@
 {
   "repositoryName": "2e99855d",
-  "adapter": "@slicemachine/adapter-next",
   "libraries": ["./src/slices"],
-  "routes": []
+  "routes": [{ "type": "article", "path": "/blog/:uid" }]
 }

@@ -1,21 +1,26 @@
 'use client';
 
-import { Send } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState, useEffect, useRef } from 'react';
 
 import { sendContact, type ContactState } from '@/actions/contact';
+import { site } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const initialState: ContactState = { status: 'idle' };
 
 const fieldClass =
-  'w-full rounded-md border border-line bg-bg px-4 py-3 text-body text-ink placeholder:text-muted/70 transition-colors duration-200 focus:border-primary';
+  'w-full rounded-md border border-line bg-bg px-4 py-3 text-body text-ink placeholder:text-muted transition-colors duration-200 focus:border-primary';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="text-small text-primary mt-1.5 font-medium">
+    <p
+      id={id}
+      role="alert"
+      className="text-small text-primary mt-1.5 font-medium"
+    >
       {message}
     </p>
   );
@@ -41,7 +46,7 @@ export function ContactForm() {
         role="status"
         className="border-line bg-tint flex h-full min-h-80 flex-col items-start justify-center gap-4 rounded-lg border p-8 md:p-10"
       >
-        <p className="text-heading text-ink font-extrabold">
+        <p className="text-heading text-ink font-semibold">
           {t('successTitle')}
         </p>
         <p className="text-body text-muted max-w-[48ch]">{t('successBody')}</p>
@@ -87,6 +92,7 @@ export function ContactForm() {
             id="contact-name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             defaultValue={state.values?.name}
             placeholder={t('namePlaceholder')}
@@ -113,6 +119,7 @@ export function ContactForm() {
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             defaultValue={state.values?.email}
             placeholder={t('emailPlaceholder')}
@@ -141,6 +148,8 @@ export function ContactForm() {
         <input
           id="contact-company"
           name="company"
+          autoComplete="organization"
+          maxLength={120}
           type="text"
           defaultValue={state.values?.company}
           placeholder={t('companyPlaceholder')}
@@ -159,7 +168,7 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           required
-          rows={5}
+          rows={4}
           defaultValue={state.values?.message}
           placeholder={t('messagePlaceholder')}
           aria-invalid={Boolean(errors.message)}
@@ -187,17 +196,20 @@ export function ContactForm() {
           role="alert"
           className="border-primary/40 bg-tint text-small text-ink rounded-md border px-4 py-3"
         >
-          {t('errorGeneric')}
+          {t('errorGeneric')}{' '}
+          <a className="block underline" href={'mailto:' + site.email}>
+            {site.email}
+          </a>
         </p>
       )}
 
       <button
         type="submit"
         disabled={pending}
-        className="bg-accent text-body text-on-accent hover:bg-accent-strong inline-flex h-13 items-center gap-2.5 rounded-full px-8 font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:translate-y-0 disabled:opacity-60"
+        className="btn btn-accent disabled:opacity-60"
       >
-        <Send className="size-[18px]" aria-hidden />
         {pending ? t('submitting') : t('submit')}
+        <ArrowUpRight aria-hidden />
       </button>
     </form>
   );

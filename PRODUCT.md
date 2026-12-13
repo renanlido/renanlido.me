@@ -10,27 +10,27 @@ web
 
 ## Users
 
-Primário: gestores de contratação e líderes técnicos (CTOs, heads de engenharia, tech recruiters) de empresas brasileiras e internacionais avaliando Renan para contratos de desenvolvimento/liderança técnica — chegam via LinkedIn, indicação ou busca pelo nome, gastam ~15 segundos na primeira triagem e decidem se aprofundam. Secundário: potenciais clientes de consultoria enterprise (via Nextech Digital Solutions) buscando arquitetura e desenvolvimento de sistemas críticos. O site fala PT-BR e EN (i18n) porque parte relevante do público-alvo é internacional.
+Gestores de contratação e líderes técnicos de empresas brasileiras e internacionais avaliam Renan para contratos de engenharia e arquitetura de software. Chegam via LinkedIn, indicação ou busca pelo nome. Na primeira visita, precisam identificar rapidamente sua experiência e encontrar projetos relevantes. Clientes da Nextech Digital Solutions também procuram consultoria em sistemas críticos. O site atende aos dois públicos em português e inglês.
 
 ## Product Purpose
 
-Portfólio pessoal de Renan Luiz de Oliveira (renanlido.me): apresentar quem ele é, provar impacto com cases quantificados e converter visitantes em contatos qualificados. Sucesso = contatos de contratação/consultoria chegando pelo formulário (Resend), e o site ranqueando em 1º para "Renan Oliveira desenvolvedor" / "renanlido".
+O portfólio apresenta a experiência de Renan Oliveira em automação industrial com IA, visão computacional e engenharia de software. Os indicadores são contatos qualificados pelo formulário e cliques orgânicos por nome, produto e tema no Google Search Console.
 
 ## Positioning
 
-Construo sistemas que não podem parar — a versatilidade full stack (do frontend ao hardware de câmeras e controladoras) é a prova de como ele entrega isso, não o claim.
+Renan se apresenta como Forward Deployed Engineer (FDE). Trabalha com quem opera os sistemas, da arquitetura à implantação. Criou o [PLCWare](https://plcware.io/pt), produto de automação industrial que vende para profissionais de vários países.
 
 ## Conversion & proof
 
 - CTA primário: proposta de contrato — formulário de contato direto ("Vamos conversar sobre seu projeto/time").
 - CTA secundário: consultoria via Nextech; fallback terciário: LinkedIn/GitHub/WhatsApp.
-- A linha lembrada após 10 segundos: "o cara que constrói sistemas de missão crítica que não podem parar".
+- Mensagem principal — Automação com IA, do porto à fábrica.
 - Belief ladder: (1) esse dev é sênior de verdade → (2) ele já resolveu problemas grandes parecidos com o meu → (3) ele lidera e entrega, não só codifica → (4) é fácil e seguro falar com ele.
 - Proof on hand: nomes reais de clientes autorizados (Embraer, Heineken, Priime, Bilheteria Digital); métricas do currículo — terminais portuários 24/7 (Aratu, Salvador, Ilhéus), pipeline OCR/ALPR com NVIDIA DeepStream, ~80 mil ingressos por evento em catracas de estádio, processos de horas reduzidos a minutos, campanhas de alto volume (Copa, Carnaval) na Heineken. GitHub github.com/renanlido e LinkedIn linkedin.com/in/renanlido como sameAs.
 
 ## Brand Personality
 
-Divertido com credibilidade: humor e extroversão na voz, micro-interações e easter eggs (estilo Josh Comeau), mas os cases e números falam sério. Três palavras: brincalhão, confiável, direto. Emoções-alvo: simpatia imediata + confiança técnica ("esse cara é gente boa E resolve"). Sem fotos pessoais — personalidade transmitida por tipografia, ilustração, motion e voz de escrita. O easter egg flip-card sobrevive em espírito, com avatar ilustrado no lugar de fotos.
+Direto, acessível e seguro das próprias decisões técnicas. O retrato de Renan apresenta a pessoa responsável pelos projetos. Os trabalhos mostram onde o software opera e o que Renan fez. A mesa interativa liga objetos do cotidiano de um desenvolvedor aos projetos e artigos.
 
 ## Anti-references
 
@@ -41,9 +41,9 @@ Divertido com credibilidade: humor e extroversão na voz, micro-interações e e
 
 ## Design Principles
 
-1. Prove com números, não com adjetivos — todo case leva métrica ("80 mil ingressos", "horas → minutos").
-2. Personalidade é interação, não foto — humor vive em motion, copy e easter eggs; a credibilidade vive no conteúdo.
-3. 15 segundos para convencer — nome, claim e melhor prova visíveis sem scroll.
+1. Use os resultados que o currículo sustenta e identifique estimativas de capacidade.
+2. Mostre a pessoa por trás do projeto com o retrato, o relato em primeira pessoa e o papel em cada entrega.
+3. Facilite a triagem com nome, cargo, exemplos de operações e acesso aos projetos na primeira tela.
 4. O site é o portfólio — performance, acessibilidade e craft do próprio site são a primeira demonstração de competência.
 5. Fácil e seguro falar com ele — contato óbvio em todo lugar, formulário sem fricção.
 

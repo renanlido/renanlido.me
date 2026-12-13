@@ -1,52 +1,25 @@
 import type { MetadataRoute } from 'next';
 
-import { posts } from '@/content/posts';
-import { site } from '@/lib/site';
+import { cases } from '@/content/cases';
+import { getPosts } from '@/lib/blog';
+import { routing } from '@/i18n/routing';
+import { pageUrls } from '@/lib/seo';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const latestPost = posts
-    .map((post) => post.date)
-    .sort()
-    .at(-1);
+export const revalidate = 60;
 
-  const entries: MetadataRoute.Sitemap = [
-    {
-      url: site.url,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-      alternates: {
-        languages: {
-          'pt-BR': site.url,
-          en: `${site.url}/en`,
-        },
-      },
-    },
-    {
-      url: `${site.url}/blog`,
-      lastModified: latestPost ? new Date(latestPost) : new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: {
-          'pt-BR': `${site.url}/blog`,
-          en: `${site.url}/en/blog`,
-        },
-      },
-    },
-    ...posts.map((post) => ({
-      url: `${site.url}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: 'yearly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: {
-          'pt-BR': `${site.url}/blog/${post.slug}`,
-          en: `${site.url}/en/blog/${post.slug}`,
-        },
-      },
-    })),
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
+  const paths = [
+    '/',
+    '/blog',
+    ...cases.map(({ id }) => '/projetos/' + id),
+    ...posts.map(({ slug }) => '/blog/' + slug),
   ];
-
-  return entries;
+  return paths.flatMap((path) => {
+    const urls = pageUrls(path);
+    return routing.locales.map((locale) => ({
+      url: urls[locale],
+      alternates: { languages: urls.languages },
+    }));
+  });
 }

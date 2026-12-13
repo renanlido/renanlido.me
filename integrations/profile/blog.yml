@@ -1,0 +1,43 @@
+name: Artigos do portfólio
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Operação
+        type: choice
+        default: sync
+        options:
+          - sync
+          - check-linkedin
+  schedule:
+    - cron: '3-58/5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: blog-profile
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'renanlido/renanlido' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: |
+          if [ "$MODE" = "check-linkedin" ]; then
+            node .github/scripts/blog.mjs --check-linkedin
+          else
+            node .github/scripts/blog.mjs --publish
+          fi
+        env:
+          MODE: ${{ inputs.mode }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_LINKEDIN_CHANNEL_ID: ${{ vars.BUFFER_LINKEDIN_CHANNEL_ID }}

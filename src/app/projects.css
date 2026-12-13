@@ -1,0 +1,145 @@
+.projects[data-layout='grid'] {
+  display: grid;
+  gap: 3.25rem 1.8rem;
+}
+.project {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1.25rem;
+}
+.cover {
+  position: relative;
+  grid-column: 1/-1;
+  overflow: hidden;
+  aspect-ratio: 1.87;
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+}
+.project-copy p {
+  margin-top: 0.4rem;
+  font-size: clamp(1rem, 1.26vw, 1.14rem);
+}
+.project-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  transition:
+    color 200ms,
+    background-color 200ms;
+}
+.project:is(:hover, :focus-within) .project-arrow {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+#plcware {
+  position: relative;
+  grid-column: 1 / -1;
+  scroll-margin-top: 2rem;
+}
+.plc-art {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, #16130f20 0.8px, transparent 1px) center / 14px 14px,
+    #f5f2ec;
+}
+.plc-art svg {
+  width: 100%;
+}
+.plc-signal {
+  opacity: 0;
+}
+.product:is(:hover, :focus-within) .plc-signal {
+  opacity: 1;
+  animation: signal 1.7s linear infinite;
+}
+@keyframes signal {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -561;
+  }
+}
+.product-link {
+  margin-top: 1.25rem;
+  color: var(--color-primary);
+}
+.product:is(:hover, :focus-within):not(:has(.product-guide:is(:hover, :focus)))
+  .product-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.projects[data-layout='grid'] .product {
+  grid-template-columns: 1fr;
+  align-items: center;
+  & h3 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  & p {
+    margin-top: 0.8rem;
+    line-height: 1.5;
+    max-width: 54ch;
+  }
+  & .project-arrow {
+    display: none;
+  }
+}
+.projects[data-layout='list'] {
+  border-top: 1px solid var(--color-line);
+  & .project {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  & .cover {
+    display: none;
+  }
+  & .product-guide,
+  & .product-link,
+  & .product-description {
+    display: none;
+  }
+}
+@media (width >= 48rem) {
+  .projects[data-layout='grid'] {
+    grid-template-columns: 1fr 1fr;
+    & .product {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      border-bottom: 1px solid var(--color-line);
+      padding-bottom: 3.25rem;
+    }
+    & .plc-art {
+      grid-column: auto;
+    }
+  }
+  .projects[data-layout='list'] {
+    & .project {
+      grid-template-columns: 14% 1fr auto;
+      gap: 3vw;
+    }
+    & .cover {
+      grid-column: auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+    & .project-copy {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    & .project-copy p {
+      margin: 0;
+    }
+  }
+}

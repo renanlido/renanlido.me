@@ -1,33 +1,18 @@
-import type { Locale } from '@/i18n/routing';
-
-type Localized = Record<Locale, string>;
-
-export type PostBlock =
-  | { type: 'p'; text: Localized }
-  | { type: 'h2'; text: Localized }
-  | { type: 'ul'; items: { pt: string[]; en: string[] } }
-  | { type: 'code'; lang: string; code: string };
-
-export type Post = {
-  slug: string;
-  title: Localized;
-  description: Localized;
-  date: string;
-  tags: string[];
-  readingMinutes: number;
-  body: PostBlock[];
-};
+import type { Post } from '../lib/article';
+import { plcwarePost } from './plcware-post';
 
 export const posts: Post[] = [
+  plcwarePost,
   {
+    image: '/projetos/priime.webp',
     slug: 'ocr-alpr-pipeline-portuario',
     title: {
-      pt: 'Como câmeras leem placas de caminhão: um pipeline OCR/ALPR de porto por dentro',
-      en: 'How cameras read truck plates: inside a port OCR/ALPR pipeline',
+      pt: 'Leitura de placas com OCR e ALPR nos portos',
+      en: 'How ports use OCR and ALPR to read truck plates',
     },
     description: {
-      pt: 'A anatomia de um gate automatizado: da câmera ao gate abrindo, e as lições de manter visão computacional funcionando 24/7.',
-      en: 'The anatomy of an automated gate: from camera to the gate opening, and the lessons of keeping computer vision running 24/7.',
+      pt: 'Como a visão computacional identifica caminhões na entrada de um terminal portuário e o que acontece quando a câmera lê a placa errada.',
+      en: 'How computer vision identifies trucks at a port terminal and what happens when a camera misreads a license plate.',
     },
     date: '2026-07-10',
     tags: ['computer-vision', 'event-driven', 'mission-critical'],
@@ -126,14 +111,15 @@ export const posts: Post[] = [
     ],
   },
   {
+    image: '/projetos/bilheteria.webp',
     slug: '80-mil-ingressos-uma-catraca',
     title: {
       pt: '80 mil ingressos, uma catraca e zero segundas chances',
       en: '80,000 tickets, one turnstile, zero second chances',
     },
     description: {
-      pt: 'Sistemas de acesso a estádio não têm horário de pico — têm paredão de gente. Lições de integrar ingressos a catracas quando o deadline é a hora do jogo.',
-      en: "Stadium access systems don't have rush hour — they have a wall of people. Lessons from integrating tickets with turnstiles when kickoff is the deadline.",
+      pt: 'Como integrar a bilheteria às catracas de um estádio e distribuir os dados dos ingressos a tempo de abrir os portões.',
+      en: 'How to integrate a ticketing system with stadium turnstiles and distribute ticket data before the gates open.',
     },
     date: '2026-07-13',
     tags: ['serverless', 'legacy', 'scale'],
@@ -208,7 +194,3 @@ export const posts: Post[] = [
     ],
   },
 ];
-
-export function getPost(slug: string) {
-  return posts.find((post) => post.slug === slug);
-}

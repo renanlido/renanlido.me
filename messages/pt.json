@@ -1,90 +1,110 @@
 {
   "meta": {
-    "title": "Renan Oliveira — Tech Lead & Desenvolvedor Full Stack Sênior",
-    "description": "Construo sistemas que não podem parar: portos operando 24/7, catracas de estádio com 80 mil ingressos, campanhas de Copa do Mundo. Tech Lead e desenvolvedor full stack sênior — disponível para contratos.",
-    "blogTitle": "Blog — Renan Oliveira",
-    "blogDescription": "Artigos técnicos sobre sistemas de missão crítica, visão computacional, event-driven e o que mais estiver segurando produção em pé."
+    "description": "Forward Deployed Engineer (FDE) e criador do PLCWare. Integro agentes de IA ao Siemens TIA Portal e automatizo operações portuárias com visão computacional.",
+    "blogTitle": "Artigos sobre IA, automação e engenharia de software",
+    "blogDescription": "Como programar CLPs com IA, ler placas com OCR e processar ingressos em escala. Decisões de engenharia explicadas por Renan Oliveira.",
+    "specialty": "Automação industrial com IA"
   },
   "nav": {
-    "cases": "Provas",
-    "stack": "Arsenal",
+    "cases": "Projetos",
+    "stack": "Sobre",
     "blog": "Blog",
     "contact": "Contato",
     "skipToContent": "Pular para o conteúdo",
     "toggleTheme": "Alternar tema",
     "switchToEnglish": "Switch to English",
-    "menu": "Menu"
+    "menu": "Menu",
+    "home": "Início"
   },
   "hero": {
-    "status": "Disponível para contratos",
-    "titleA": "Eu construo sistemas",
-    "titleB": "que não podem parar.",
-    "lede": "Tech Lead e desenvolvedor full stack sênior. Portos operando 24/7, estádios com 80 mil pessoas, campanhas de Copa do Mundo — quando cair não é opção, o código é meu.",
-    "clientsLabel": "Já confiaram no meu código:",
+    "status": "Disponível para novos projetos",
+    "lede": "Uso visão computacional para automatizar a entrada de caminhões em três terminais portuários da Bahia. Criei o <product>PLCWare</product> para ajudar engenheiros a programar CLPs em linguagem natural.",
     "ctaPrimary": "Vamos conversar",
-    "ctaSecondary": "Ver as provas",
-    "uptimeLabel": "uptime: renan.exe — {years} anos escrevendo código, zero vontade de parar"
+    "ctaSecondary": "Ver projetos",
+    "clientsLabel": "Empresas com quem já trabalhei",
+    "clientLink": "Ver projeto para {client}",
+    "lineOne": "Automação com IA,",
+    "lineTwo": "do porto à fábrica.",
+    "desk": "Explore a mesa de trabalho",
+    "lamp": "Acender ou apagar a luminária",
+    "notebook": "Meu caderno",
+    "reading": "Ler artigos sobre software em produção"
   },
   "cases": {
-    "title": "Provas de que funciona",
-    "intro": "Menos \"apaixonado por tecnologia\", mais número de produção. Quatro operações reais que meu código segura — ou segurou — em pé.",
+    "title": "Projetos em destaque",
+    "grid": "Ver em grade",
+    "list": "Ver em lista",
+    "back": "Todos os projetos",
     "role": "Meu papel",
-    "stack": "Ferramentas do crime",
-    "flagship": "case principal"
+    "stack": "Tecnologias",
+    "work": "O que fiz",
+    "next": "Próximo projeto",
+    "contact": "Vamos conversar"
+  },
+  "plcware": {
+    "label": "Produto próprio",
+    "description": "O PLCWare conecta agentes de inteligência artificial ao Siemens TIA Portal. O engenheiro descreve o que a máquina deve fazer, revisa a lógica gerada e decide quando enviá-la ao controlador lógico programável (CLP).",
+    "reach": "Hoje licencio o PLCWare para profissionais de vários países que o usam em projetos de automação industrial.",
+    "visit": "Conheça o PLCWare",
+    "guide": "Programação de CLP com IA"
   },
   "arsenal": {
-    "title": "Full stack até o talo",
-    "intro": "\"Full stack\" no meu caso não é força de expressão. A versatilidade é o como eu entrego sistemas que não caem: se o problema atravessa camadas, eu atravesso junto.",
-    "architecture": "Tudo isso amarrado com Clean Architecture, DDD, SOLID e Design Patterns — porque herói de madrugada é bonito no filme, não em produção.",
-    "bio": "Programo desde 2009. Desde 2021 atendo clientes enterprise, e em 2022 fundei a Nextech Digital Solutions, de onde lidero arquitetura e desenvolvimento para operações de missão crítica. Base em Três Rios/RJ, atendendo o mundo inteiro — fuso é detalhe, produção não dorme mesmo."
+    "title": "Sobre mim",
+    "intro": "Gosto de ver o código sair da tela. Pode ser uma cancela que abre para um caminhão ou uma catraca que libera a entrada de um torcedor.",
+    "bio": "Sou engenheiro de software. Trabalho com as equipes que usam os sistemas no dia a dia, das primeiras decisões de arquitetura à implantação. Programo desde 2009 e atendo grandes empresas desde 2021. Em 2022, fundei a Nextech Digital Solutions. Hoje trabalho de Três Rios, no interior do Rio de Janeiro, com equipes no Brasil e no exterior.",
+    "stack": "Tecnologias que uso"
   },
   "blog": {
-    "title": "Coisas que aprendi segurando produção",
-    "intro": "Artigos técnicos direto do campo de batalha. Sem tutorial de todo list.",
-    "readMore": "Ler artigo",
+    "title": "Artigos",
+    "intro": "Como uso IA na automação industrial, visão computacional nos portos e software distribuído em grandes eventos.",
     "readingTime": "{minutes} min de leitura",
-    "backToBlog": "Voltar pro blog",
-    "backToHome": "Voltar pro início",
+    "backToBlog": "Voltar ao blog",
     "publishedAt": "Publicado em",
-    "allPosts": "Todos os artigos"
+    "allPosts": "Todos os artigos",
+    "project": "Projeto relacionado",
+    "references": "Referências técnicas",
+    "signal": {
+      "title": "Simule oito ciclos de leitura",
+      "hint": "Alterne entre 0 e 1 em cada ciclo. O sensor começa em 0.",
+      "cycle": "Sensor ativo no ciclo {index}",
+      "high": "Leituras positivas",
+      "edges": "Bordas de subida",
+      "reset": "Restaurar exemplo"
+    }
   },
   "contact": {
-    "title": "Bora construir algo que não cai?",
-    "intro": "Me conta do seu projeto, do seu time ou do seu problema de produção. Respondo em até 24h — geralmente bem menos, porque notificação não lida me incomoda.",
-    "nameLabel": "Seu nome",
-    "namePlaceholder": "Como te chamo?",
-    "emailLabel": "Seu e-mail",
+    "title": "Vamos conversar?",
+    "intro": "Que problema você quer resolver na sua operação? Me conte como o sistema funciona hoje e o que precisa mudar. Respondo em até 24 horas.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu nome",
+    "emailLabel": "E-mail",
     "emailPlaceholder": "voce@empresa.com",
     "companyLabel": "Empresa (opcional)",
-    "companyPlaceholder": "Onde a mágica acontece",
+    "companyPlaceholder": "Nome da empresa",
     "messageLabel": "Mensagem",
-    "messagePlaceholder": "Projeto, contexto, prazo, desafio — quanto mais detalhe, melhor a resposta.",
+    "messagePlaceholder": "Em que posso ajudar?",
     "submit": "Enviar mensagem",
     "submitting": "Enviando…",
-    "successTitle": "Mensagem enviada! 🚀",
-    "successBody": "Chegou aqui do outro lado. Te respondo em até 24h — enquanto isso, o site fica de olho na produção por mim.",
-    "sendAnother": "Enviar outra",
-    "errorGeneric": "Deu ruim no envio — e a ironia de um form quebrado num site sobre sistemas que não caem não passou despercebida. Tenta de novo ou me chama direto no e-mail.",
-    "orDirect": "Prefere canal direto?",
+    "successTitle": "Mensagem enviada",
+    "successBody": "Obrigado pelo contato. Respondo em até 24 horas.",
+    "sendAnother": "Enviar outra mensagem",
+    "errorGeneric": "Não consegui receber sua mensagem. Tente novamente ou use o e-mail abaixo.",
     "validation": {
-      "nameRequired": "Sem nome fica difícil puxar assunto.",
-      "emailInvalid": "Esse e-mail não parece válido — confere aí?",
-      "messageTooShort": "Me dá pelo menos 10 caracteres de contexto."
+      "nameRequired": "Informe seu nome.",
+      "emailInvalid": "Informe um e-mail válido.",
+      "messageTooShort": "Escreva pelo menos 10 caracteres."
     }
   },
   "footer": {
-    "builtWith": "Feito com Next.js, café e a teimosia de quem não aceita downtime.",
-    "sourceHint": "Curioso? O código deste site está no GitHub.",
-    "rights": "Todos os direitos reservados."
+    "top": "Voltar ao topo",
+    "sourceHint": "Código do site"
   },
   "notFound": {
-    "title": "404 — essa página caiu.",
-    "body": "A ironia não passou despercebida: o cara dos sistemas que não caem tem uma página que não existe. Em minha defesa, essa rota nunca esteve no SLA.",
-    "cta": "Voltar pro que funciona"
+    "title": "Página não encontrada",
+    "body": "Confira o endereço ou volte para a página inicial.",
+    "cta": "Voltar ao início"
   },
   "party": {
-    "toast": "MODO FESTA ATIVADO 🎉 (↑↑↓↓←→←→BA — você conhece os clássicos)",
-    "hint": "psst: ↑↑↓↓←→←→BA",
-    "awayTitle": "volta! o deploy passou 🎉"
+    "toast": "MODO FESTA ATIVADO 🎉 (↑↑↓↓←→←→BA — você conhece os clássicos)"
   }
 }

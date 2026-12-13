@@ -1,222 +1,138 @@
-import { useLocale, useTranslations } from 'next-intl';
+import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { useLocale } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-import { cases, type CaseStudy } from '@/content/cases';
+import { cases } from '@/content/cases';
+import { plcwarePost } from '@/content/plcware-post';
+import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { cn } from '@/lib/utils';
+import { getPost } from '@/lib/blog';
+import { site } from '@/lib/site';
 
-import { Reveal } from './reveal';
+import { ProjectGallery } from './project-gallery';
 
-function StackChips({
-  items,
-  inverted = false,
-}: {
-  items: string[];
-  inverted?: boolean;
-}) {
+async function PLCWare() {
+  const [locale, t, guide] = await Promise.all([
+    getLocale(),
+    getTranslations('plcware'),
+    getPost(plcwarePost.slug),
+  ]);
   return (
-    <ul className="flex flex-wrap gap-2">
-      {items.map((tool) => (
-        <li
-          key={tool}
-          className={cn(
-            'text-label rounded-full border px-3 py-1 font-mono',
-            inverted
-              ? 'border-on-primary/25 text-on-primary/90'
-              : 'border-line text-muted',
-          )}
+    <li id="plcware" className="project product">
+      <div className="cover plc-art" aria-hidden>
+        <svg
+          viewBox="0 0 560 300"
+          fill="none"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
-          {tool}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Metrics({
-  caseStudy,
-  locale,
-  inverted = false,
-}: {
-  caseStudy: CaseStudy;
-  locale: Locale;
-  inverted?: boolean;
-}) {
-  return (
-    <dl className="flex flex-wrap gap-x-10 gap-y-4">
-      {caseStudy.metrics.map((metric) => (
-        <div key={metric.value}>
-          <dt
-            className={cn(
-              'text-label font-mono',
-              inverted ? 'text-on-primary/70' : 'text-muted',
-            )}
-          >
-            {metric.label[locale]}
-          </dt>
-          <dd
-            className={cn(
-              'text-heading font-extrabold tracking-tight',
-              inverted ? 'text-on-primary' : 'text-ink',
-            )}
-          >
-            {metric.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function FlagshipCase({
-  caseStudy,
-  locale,
-}: {
-  caseStudy: CaseStudy;
-  locale: Locale;
-}) {
-  const t = useTranslations('cases');
-
-  return (
-    <Reveal>
-      <article className="bg-primary text-on-primary rounded-lg px-6 py-10 md:px-12 md:py-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="text-heading font-extrabold tracking-tight">
-            {caseStudy.client}
-          </p>
-          <p className="text-label text-on-primary/70 font-mono">
-            {caseStudy.role[locale]} · {caseStudy.period[locale]}
-          </p>
-        </div>
-
-        <h3 className="text-title mt-6 max-w-2xl font-extrabold">
-          {caseStudy.headline[locale]}
-        </h3>
-
-        <p className="text-lede text-on-primary/85 mt-5 max-w-[65ch]">
-          {caseStudy.context[locale]}
-        </p>
-
-        <ul className="mt-8 max-w-3xl space-y-3">
-          {caseStudy.bullets[locale].map((bullet) => (
-            <li
-              key={bullet}
-              className="text-body text-on-primary/90 flex gap-3"
+          <g stroke="#2b6f78">
+            <path d="M0 60H114L154 100H244M0 240H114L154 200H244M322 100H406L446 60H560M322 200H406L446 240H560" />
+            <path d="M86 136V164M98 136V164M467 136Q451 150 467 164M473 136Q489 150 473 164" />
+            <path d="M51 60V31H105M457 269H508V240" />
+            <g fill="#faf6eb">
+              <circle cx="109" cy="31" r="4" />
+              <circle cx="51" cy="60" r="4" />
+              <circle cx="453" cy="269" r="4" />
+              <circle cx="508" cy="240" r="4" />
+            </g>
+          </g>
+          <g stroke="#c2470f">
+            <path d="M0 150H86M98 150H225M346 150H460M480 150H560" />
+            <path
+              className="plc-signal"
+              strokeWidth="6"
+              strokeDasharray="8 562"
+              d="M0 150H560"
+            />
+            <circle cx="154" cy="150" r="4" fill="#c2470f" />
+            <circle cx="406" cy="150" r="4" fill="#c2470f" />
+          </g>
+          <image
+            href="/marcas/plcware.svg"
+            x="160"
+            y="40"
+            width="240"
+            height="230"
+          />
+        </svg>
+      </div>
+      <div className="project-copy">
+        <div>
+          <span className="text-small text-primary font-medium">
+            {t('label')}
+          </span>
+          <h3 className="text-heading font-semibold">
+            <a
+              className="after:absolute after:inset-0"
+              href={site.plcware + locale}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('visit')}
             >
-              <span
-                aria-hidden
-                className="bg-accent mt-2.5 size-1.5 shrink-0 rounded-full"
-              />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-
-        <div className="border-on-primary/20 mt-10 flex flex-col gap-8 border-t pt-8 md:flex-row md:items-end md:justify-between">
-          <Metrics caseStudy={caseStudy} locale={locale} inverted />
-          <div className="max-w-md space-y-2">
-            <p className="text-label text-on-primary/70 font-mono">
-              {t('stack')}
-            </p>
-            <StackChips items={caseStudy.stack} inverted />
-          </div>
+              PLCWare
+            </a>
+          </h3>
         </div>
-      </article>
-    </Reveal>
-  );
-}
-
-function SupportingCase({
-  caseStudy,
-  locale,
-  className,
-  delay,
-  tinted = false,
-}: {
-  caseStudy: CaseStudy;
-  locale: Locale;
-  className?: string;
-  delay?: number;
-  tinted?: boolean;
-}) {
-  const t = useTranslations('cases');
-
-  return (
-    <Reveal className={className} delay={delay}>
-      <article
-        className={cn(
-          'border-line flex h-full flex-col rounded-lg border px-6 py-8 md:px-9 md:py-10',
-          tinted ? 'bg-tint' : 'bg-bg',
-        )}
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="text-heading text-ink font-extrabold tracking-tight">
-            {caseStudy.client}
-          </p>
-          <p className="text-label text-muted font-mono">
-            {caseStudy.role[locale]}
-          </p>
+        <div className="text-muted">
+          <p className="product-description">{t('description')}</p>
+          <p>{t('reach')}</p>
         </div>
-
-        <h3 className="text-heading text-ink mt-4 font-bold">
-          {caseStudy.headline[locale]}
-        </h3>
-
-        <p className="text-body text-muted mt-3 max-w-[62ch]">
-          {caseStudy.context[locale]}
-        </p>
-
-        <ul className="mt-6 space-y-2.5">
-          {caseStudy.bullets[locale].map((bullet) => (
-            <li key={bullet} className="text-body text-ink flex gap-3">
-              <span
-                aria-hidden
-                className="bg-primary mt-2.5 size-1.5 shrink-0 rounded-full"
-              />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto space-y-6 pt-8">
-          <Metrics caseStudy={caseStudy} locale={locale} />
-          <div className="border-line space-y-2 border-t pt-5">
-            <p className="text-label text-muted font-mono">{t('stack')}</p>
-            <StackChips items={caseStudy.stack} />
-          </div>
+        <div className="flex flex-wrap items-center gap-x-6">
+          <span
+            className="product-link inline-flex items-center gap-2 font-medium"
+            aria-hidden
+          >
+            {t('visit')} <ArrowUpRight size={19} aria-hidden />
+          </span>
+          {guide && (
+            <Link
+              href={'/blog/' + guide.slug}
+              className="product-guide hover:text-primary relative mt-5 font-medium underline underline-offset-4"
+            >
+              {t('guide')}
+            </Link>
+          )}
         </div>
-      </article>
-    </Reveal>
+      </div>
+      <span className="project-arrow">
+        <ArrowUpRight size={22} aria-hidden />
+      </span>
+    </li>
   );
 }
 
 export function CasesSection() {
-  const t = useTranslations('cases');
   const locale = useLocale() as Locale;
-  const [flagship, ...supporting] = cases;
-
   return (
-    <section id="provas" className="scroll-mt-20">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <Reveal>
-          <h2 className="text-title text-ink font-extrabold">{t('title')}</h2>
-          <p className="text-lede text-muted mt-4 max-w-[58ch]">{t('intro')}</p>
-        </Reveal>
-
-        <div className="mt-12 space-y-6 md:mt-16">
-          <FlagshipCase caseStudy={flagship} locale={locale} />
-
-          <SupportingCase caseStudy={supporting[0]} locale={locale} />
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <SupportingCase caseStudy={supporting[1]} locale={locale} tinted />
-            <SupportingCase
-              caseStudy={supporting[2]}
-              locale={locale}
-              delay={120}
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    <ProjectGallery>
+      <PLCWare />
+      {cases.map((project) => (
+        <li key={project.id}>
+          <Link className="project group" href={'/projetos/' + project.id}>
+            <div className="cover">
+              <Image
+                fill
+                alt=""
+                src={'/projetos/' + project.id + '.webp'}
+                sizes="(max-width: 767px) 90vw, (max-width: 1440px) 43vw, 605px"
+                className="ease-out-quart object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+            <div className="project-copy">
+              <h3 className="text-heading font-semibold">{project.client}</h3>
+              <p className="text-muted leading-snug">
+                {project.headline[locale]}
+              </p>
+            </div>
+            <span className="project-arrow">
+              <ArrowUpRight size={22} aria-hidden />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ProjectGallery>
   );
 }

@@ -29,7 +29,7 @@ export function ContactEmail({
       <Preview>Novo contato de {name} via renanlido.me</Preview>
       <Body
         style={{
-          backgroundColor: '#f4f3fb',
+          backgroundColor: '#f1f0ee',
           fontFamily: 'Helvetica, Arial, sans-serif',
           margin: 0,
           padding: '24px 0',
@@ -39,14 +39,14 @@ export function ContactEmail({
           style={{
             backgroundColor: '#ffffff',
             borderRadius: 16,
-            border: '1px solid #e4e1f0',
+            border: '1px solid #dbdad7',
             maxWidth: 560,
             padding: '32px 36px',
           }}
         >
           <Text
             style={{
-              color: '#6b46ff',
+              color: '#ad3506',
               fontSize: 13,
               fontWeight: 700,
               letterSpacing: 1,
@@ -56,18 +56,15 @@ export function ContactEmail({
             RENANLIDO.ME
           </Text>
           <Heading
-            style={{ color: '#211c3d', fontSize: 24, margin: '12px 0 4px' }}
+            style={{ color: '#171616', fontSize: 24, margin: '12px 0 4px' }}
           >
-            Novo contato no site 🚀
+            Novo contato no site
           </Heading>
-          <Text style={{ color: '#5c5a6e', fontSize: 15, margin: '0 0 24px' }}>
-            Alguém apertou o botão amarelo. Detalhes abaixo:
-          </Text>
 
           <Section>
             <Text
               style={{
-                color: '#8a879c',
+                color: '#565558',
                 fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -78,14 +75,14 @@ export function ContactEmail({
               Nome
             </Text>
             <Text
-              style={{ color: '#211c3d', fontSize: 16, margin: '0 0 16px' }}
+              style={{ color: '#171616', fontSize: 16, margin: '0 0 16px' }}
             >
               {name}
             </Text>
 
             <Text
               style={{
-                color: '#8a879c',
+                color: '#565558',
                 fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -96,7 +93,7 @@ export function ContactEmail({
               E-mail
             </Text>
             <Text
-              style={{ color: '#211c3d', fontSize: 16, margin: '0 0 16px' }}
+              style={{ color: '#171616', fontSize: 16, margin: '0 0 16px' }}
             >
               {email}
             </Text>
@@ -105,7 +102,7 @@ export function ContactEmail({
               <>
                 <Text
                   style={{
-                    color: '#8a879c',
+                    color: '#565558',
                     fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: 1,
@@ -116,7 +113,7 @@ export function ContactEmail({
                   Empresa
                 </Text>
                 <Text
-                  style={{ color: '#211c3d', fontSize: 16, margin: '0 0 16px' }}
+                  style={{ color: '#171616', fontSize: 16, margin: '0 0 16px' }}
                 >
                   {company}
                 </Text>
@@ -124,11 +121,11 @@ export function ContactEmail({
             ) : null}
           </Section>
 
-          <Hr style={{ borderColor: '#e4e1f0', margin: '8px 0 20px' }} />
+          <Hr style={{ borderColor: '#dbdad7', margin: '8px 0 20px' }} />
 
           <Text
             style={{
-              color: '#8a879c',
+              color: '#565558',
               fontSize: 12,
               fontWeight: 700,
               letterSpacing: 1,
@@ -140,7 +137,7 @@ export function ContactEmail({
           </Text>
           <Text
             style={{
-              color: '#211c3d',
+              color: '#171616',
               fontSize: 16,
               lineHeight: 1.6,
               margin: 0,
@@ -150,8 +147,8 @@ export function ContactEmail({
             {message}
           </Text>
 
-          <Hr style={{ borderColor: '#e4e1f0', margin: '24px 0 16px' }} />
-          <Text style={{ color: '#8a879c', fontSize: 13, margin: 0 }}>
+          <Hr style={{ borderColor: '#dbdad7', margin: '24px 0 16px' }} />
+          <Text style={{ color: '#565558', fontSize: 13, margin: 0 }}>
             Responda este e-mail para falar direto com {name} — o reply-to já
             está configurado.
           </Text>

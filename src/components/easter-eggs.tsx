@@ -63,20 +63,14 @@ function fireConfetti() {
   window.setTimeout(() => container.remove(), 5200);
 }
 
-export function EasterEggs({
-  partyToast,
-  awayTitle,
-}: {
-  partyToast: string;
-  awayTitle: string;
-}) {
+export function EasterEggs({ partyToast }: { partyToast: string }) {
   const [toast, setToast] = useState(false);
   const progress = useRef(0);
 
   useEffect(() => {
     console.log(
       `%c${CONSOLE_ART}`,
-      'color:#7c5cff;font-family:monospace;font-size:12px',
+      'color:#ff753c;font-family:monospace;font-size:12px',
     );
   }, []);
 
@@ -99,20 +93,6 @@ export function EasterEggs({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-
-  useEffect(() => {
-    const original = document.title;
-
-    function onVisibility() {
-      document.title = document.hidden ? awayTitle : original;
-    }
-
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      document.title = original;
-    };
-  }, [awayTitle]);
 
   return (
     <div

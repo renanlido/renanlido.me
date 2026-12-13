@@ -38,3 +38,6 @@ next-env.d.ts
 # local
 .playwright-mcp/
 .env
+
+.pnpm-store/
+.blog-drafts/

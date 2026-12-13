@@ -5,62 +5,53 @@ type Localized = Record<Locale, string>;
 export type CaseStudy = {
   id: string;
   client: string;
-  flagship?: boolean;
-  period: Localized;
+  logo: { extension: 'svg' | 'png'; width: number; height: number };
+  period?: Localized;
   role: Localized;
   headline: Localized;
+  description: Localized;
   context: Localized;
-  bullets: { pt: string[]; en: string[] };
-  metrics: { value: string; label: Localized }[];
+  bullets: Record<Locale, string[]>;
   stack: string[];
+  article?: string;
 };
 
 export const cases: CaseStudy[] = [
   {
     id: 'priime',
+    logo: { extension: 'png', width: 768, height: 432 },
     client: 'Priime',
-    flagship: true,
-    period: { pt: '2022 — hoje', en: '2022 — today' },
+    period: { pt: '2022 — hoje', en: '2022 — present' },
     role: {
-      pt: 'Arquitetura & Liderança Técnica',
-      en: 'Architecture & Tech Leadership',
+      pt: 'Arquitetura de software e integração de sistemas',
+      en: 'Software architecture and systems integration',
     },
     headline: {
-      pt: 'Três portos que nunca dormem',
-      en: 'Three ports that never sleep',
+      pt: 'Automação de três terminais portuários que operam 24/7',
+      en: 'Automating three port terminals that run 24/7',
+    },
+    description: {
+      pt: 'Como integrei visão computacional, leitura de placas (OCR/ALPR) e controle de acesso na automação portuária em Aratu, Salvador e Ilhéus.',
+      en: 'How I integrated computer vision, license plate recognition (OCR/ALPR) and access control at three Brazilian port terminals.',
     },
     context: {
-      pt: 'Os terminais portuários de Aratu, Salvador e Ilhéus operam 24/7. Caminhão parado na frente do gate é prejuízo por minuto — e o software que decide se o gate abre é o meu.',
-      en: 'The port terminals of Aratu, Salvador and Ilhéus run 24/7. A truck stuck at the gate means losses by the minute — and the software deciding whether that gate opens is mine.',
+      pt: 'Em Aratu, Salvador e Ilhéus, uma fila de caminhões pode começar com uma única placa mal lida. Na Priime, projeto e desenvolvo os sistemas que coordenam a entrada de veículos, o acesso de pessoas e a movimentação no pátio.',
+      en: 'In Aratu, Salvador and Ilhéus, one misread license plate can hold up a line of trucks. At Priime, I design and build the systems that coordinate vehicle entry, personnel access and yard traffic.',
     },
     bullets: {
       pt: [
-        'Liderança técnica da plataforma de operação portuária de missão crítica, aplicando Clean Architecture e DDD',
-        'Reescrita do Terminal Operating System (TOS) e controle de gates com pipeline de OCR/ALPR: câmeras leem a placa, o sistema decide, o gate abre',
-        'PACS — controle de acesso físico com reconhecimento facial, orquestrando câmeras, catracas e controladoras',
-        'Pátio de triagem event-driven com atualização em tempo real via Server-Sent Events',
+        'Liderei a reescrita do sistema de operação dos terminais (TOS), separando as regras de negócio das integrações com equipamentos.',
+        'Integrei a leitura automática de placas (OCR/ALPR) ao controle das cancelas.',
+        'Conectei câmeras, catracas e controladoras ao sistema de acesso físico com reconhecimento facial.',
+        'Usei eventos e Server-Sent Events para que a equipe de triagem acompanhe as mudanças no pátio em tempo real.',
       ],
       en: [
-        'Tech leadership of the mission-critical port operations platform, applying Clean Architecture and DDD',
-        'Rewrite of the Terminal Operating System (TOS) and gate control with an OCR/ALPR pipeline: cameras read the plate, the system decides, the gate opens',
-        'PACS — physical access control with facial recognition, orchestrating cameras, turnstiles and controllers',
-        'Event-driven triage yard with real-time updates over Server-Sent Events',
+        'Led the rewrite of the terminal operating system (TOS), separating business logic from hardware integrations.',
+        'Integrated automated license plate recognition (OCR/ALPR) with vehicle gate controls.',
+        'Connected cameras, turnstiles and controllers to a physical access system with facial recognition.',
+        'Used an event-driven architecture and Server-Sent Events to give operators real-time updates on yard traffic.',
       ],
     },
-    metrics: [
-      {
-        value: '24/7',
-        label: { pt: 'operação contínua', en: 'continuous operation' },
-      },
-      {
-        value: '3',
-        label: { pt: 'terminais portuários', en: 'port terminals' },
-      },
-      {
-        value: 'OCR/ALPR',
-        label: { pt: 'gates automatizados', en: 'automated gates' },
-      },
-    ],
     stack: [
       'NVIDIA DeepStream',
       'Node.js',
@@ -71,44 +62,42 @@ export const cases: CaseStudy[] = [
       'MediaMTX',
       'TypeScript',
     ],
+    article: 'ocr-alpr-pipeline-portuario',
   },
   {
     id: 'bilheteria',
+    logo: { extension: 'png', width: 817, height: 159 },
     client: 'Bilheteria Digital',
-    period: { pt: 'full stack', en: 'full stack' },
-    role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
+    role: {
+      pt: 'Engenharia de software e automação',
+      en: 'Software engineering and automation',
+    },
     headline: {
-      pt: '80 mil pessoas, uma catraca e zero segundas chances',
-      en: '80,000 people, one turnstile, zero second chances',
+      pt: 'Exportação de ingressos em minutos em vez de horas',
+      en: 'Cutting ticket exports from hours to minutes',
+    },
+    description: {
+      pt: 'Automatizei a exportação de ingressos para catracas com AWS Lambda. A integração foi projetada para até 80 mil ingressos por evento.',
+      en: 'I automated ticket exports to stadium turnstiles with AWS Lambda. The integration was designed for up to 80,000 tickets per event.',
     },
     context: {
-      pt: 'Dia de jogo não tem replay: ou o ingresso valida na catraca, ou são dezenas de milhares de pessoas presas do lado de fora do estádio.',
-      en: 'Match day has no replay: either the ticket validates at the turnstile, or tens of thousands of people are stuck outside the stadium.',
+      pt: 'Antes de abrir os portões do estádio, a equipe precisava distribuir os ingressos para validação nas catracas. A exportação levava horas. Automatizei essa etapa em torno do sistema PHP que a empresa já usava.',
+      en: 'Before a stadium could open its gates, staff had to distribute ticket data to the turnstiles. Exports took hours. I automated that step around the PHP system the team already used.',
     },
     bullets: {
       pt: [
-        'Integração dos ingressos às catracas de estádio, com capacidade estimada de 80 mil ingressos por evento',
-        'Automação serverless da divisão, compactação e exportação de tickets integrada a um sistema PHP legado — um processo de horas caiu para minutos',
-        'Serviço centralizado de disparo de e-mails transacionais em alto volume',
-        'Coleta e processamento de grandes volumes de transações financeiras via EDI, com rate-limiting e janelas de menor carga',
+        'Implementei a integração com as catracas para uma capacidade estimada de 80 mil ingressos por evento.',
+        'Criei um fluxo no AWS Lambda que divide, compacta e exporta os arquivos em minutos.',
+        'Centralizei o envio de e-mails transacionais em alto volume.',
+        'Programei o processamento de transações financeiras via EDI para os horários de menor carga, com limites de requisições.',
       ],
       en: [
-        'Ticket integration with stadium turnstiles, sized for an estimated 80,000 tickets per event',
-        'Serverless automation of ticket splitting, compression and export integrated with a legacy PHP system — an hours-long process dropped to minutes',
-        'Centralized high-volume transactional email dispatch service',
-        'Collection and processing of large financial transaction volumes via EDI, with rate-limiting and low-load windows',
+        'Integrated ticketing with stadium turnstiles for an estimated capacity of 80,000 tickets per event.',
+        'Built an AWS Lambda workflow that splits, compresses and exports ticket files in minutes.',
+        'Centralized high-volume transactional email delivery.',
+        'Scheduled rate-limited EDI processing for financial transactions during off-peak hours.',
       ],
     },
-    metrics: [
-      {
-        value: '80k',
-        label: { pt: 'ingressos por evento', en: 'tickets per event' },
-      },
-      {
-        value: 'h → min',
-        label: { pt: 'exportação de tickets', en: 'ticket exports' },
-      },
-    ],
     stack: [
       'Node.js',
       'AWS Lambda',
@@ -116,70 +105,67 @@ export const cases: CaseStudy[] = [
       'PHP',
       'TypeScript',
     ],
+    article: '80-mil-ingressos-uma-catraca',
   },
   {
     id: 'heineken',
+    logo: { extension: 'svg', width: 214, height: 38 },
     client: 'Heineken',
-    period: { pt: 'backend', en: 'backend' },
     role: {
-      pt: 'Desenvolvedor Sênior — Backend',
-      en: 'Senior Developer — Backend',
+      pt: 'Desenvolvedor Backend Sênior',
+      en: 'Senior Backend Developer',
     },
     headline: {
-      pt: 'Backend à prova de Copa e Carnaval',
-      en: 'A backend that survives World Cups and Carnival',
+      pt: 'Resgate de cupons nos picos da Copa e do Carnaval',
+      en: 'Handling World Cup and Carnival spikes in coupon redemptions',
+    },
+    description: {
+      pt: 'Como usei AWS Lambda em uma arquitetura serverless para lidar com picos de resgate de cupons nas campanhas da Heineken.',
+      en: 'How I used a serverless architecture on AWS Lambda to handle spikes in coupon redemptions during Heineken promotions.',
     },
     context: {
-      pt: 'Campanha de resgate de bebidas em dia de jogo do Brasil: milhões de pessoas com sede e cupom na mão, todas ao mesmo tempo. O backend não pode nem piscar.',
-      en: 'A drink-redemption campaign on a Brazil match day: millions of thirsty people holding coupons, all at once. The backend cannot even blink.',
+      pt: 'Uma promoção no intervalo de um jogo concentra os resgates em poucos minutos. Trabalhei no backend da plataforma de campanhas da Heineken para atender a essas variações de demanda.',
+      en: 'A halftime promotion can concentrate redemptions into a few minutes. I worked on the backend of Heineken’s campaign platform to handle those swings in demand.',
     },
     bullets: {
       pt: [
-        'Backend da plataforma de resgates para campanhas sazonais e de alto volume — jogos de futebol, Copa, campeonatos, Carnaval e ações promocionais esporádicas',
-        'Arquitetura serverless dimensionada para picos extremos e imprevisíveis de tráfego',
+        'Desenvolvi serviços de resgate de bebidas para jogos de futebol, campeonatos e campanhas sazonais.',
+        'Usei uma arquitetura serverless com AWS Lambda para ajustar a capacidade conforme o volume de requisições.',
       ],
       en: [
-        'Backend of the redemption platform for seasonal, high-volume campaigns — football matches, the World Cup, championships, Carnival and one-off promo events',
-        'Serverless architecture sized for extreme, unpredictable traffic spikes',
+        'Built beverage redemption services for football matches, tournaments and seasonal promotions.',
+        'Used a serverless architecture on AWS Lambda to scale capacity with request volume.',
       ],
     },
-    metrics: [
-      {
-        value: 'Copa',
-        label: { pt: 'pico de tráfego', en: 'traffic peaks' },
-      },
-    ],
     stack: ['TypeScript', 'Serverless Framework', 'AWS Lambda'],
   },
   {
     id: 'embraer',
+    logo: { extension: 'svg', width: 440, height: 74 },
     client: 'Embraer',
-    period: { pt: 'sistemas internos', en: 'internal systems' },
     role: { pt: 'Desenvolvedor Sênior', en: 'Senior Developer' },
     headline: {
-      pt: 'Modernizando quem constrói aviões',
-      en: 'Modernizing the people who build airplanes',
+      pt: 'Modernização dos sistemas de cálculo de custos',
+      en: 'Modernizing internal cost calculation systems',
+    },
+    description: {
+      pt: 'Modernizei o processamento de dados de custos na Embraer e integrei interfaces distribuídas com microfrontends em React e Module Federation.',
+      en: 'I modernized cost data processing at Embraer and integrated distributed interfaces with React micro-frontends and Module Federation.',
     },
     context: {
-      pt: 'Sistemas internos de uma fabricante de aeronaves calculam custos que valem milhões. Legado não se derruba: se moderniza em pleno voo.',
-      en: "An aircraft manufacturer's internal systems compute costs worth millions. You don't tear legacy down: you modernize it mid-flight.",
+      pt: 'Na Embraer, trabalhei nos sistemas que recebem dados de diferentes fontes e calculam custos internos. A modernização envolveu tanto o processamento dos dados quanto as telas usadas pelas equipes.',
+      en: 'At Embraer, I worked on systems that ingest data from multiple sources and calculate internal costs. We modernized both data processing and the interfaces teams used every day.',
     },
     bullets: {
       pt: [
-        'Reescrita e modernização de sistemas legados para ingestão de dados e cálculos avançados de custos internos',
-        'Micro-frontends com Module Federation sobre sistemas distribuídos',
+        'Reescrevi componentes dos sistemas legados responsáveis pela ingestão de dados e pelos cálculos de custos.',
+        'Implementei microfrontends em React com Module Federation para integrar interfaces de sistemas distribuídos.',
       ],
       en: [
-        'Rewrite and modernization of legacy systems for data ingestion and advanced internal cost calculations',
-        'Micro-frontends with Module Federation on top of distributed systems',
+        'Rewrote legacy components responsible for data ingestion and cost calculations.',
+        'Built React micro-frontends with Module Federation to integrate interfaces across distributed systems.',
       ],
     },
-    metrics: [
-      {
-        value: 'micro-fe',
-        label: { pt: 'Module Federation', en: 'Module Federation' },
-      },
-    ],
     stack: ['React', 'Module Federation', 'TypeScript'],
   },
 ];

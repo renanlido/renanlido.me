@@ -1,14 +1,19 @@
 # renanlido.me
 
-> Personal website of Renan Luiz de Oliveira (renanlido) — Tech Lead & Senior Full Stack Developer specialized in mission-critical systems: 24/7 port terminal operations, OCR/ALPR computer-vision pipelines, stadium access control (80k tickets per event), and high-volume serverless campaigns.
+> Renan Luiz de Oliveira (renanlido) is a Forward Deployed Engineer (FDE). He designs and deploys software for industrial automation, 24/7 port terminals, computer vision, stadium access control and high-volume campaigns.
+
+Renan created [PLCWare](https://plcware.io/en), a commercial software product used by engineers around the world to connect AI agents with Siemens TIA Portal for industrial automation projects.
 
 Renan has been writing code since 2009, serves enterprise clients (Embraer, Heineken, Priime, Bilheteria Digital) since 2021, and founded Nextech Digital Solutions in 2022. Based in Três Rios, Brazil. Available for contracts and consulting worldwide.
 
 ## Pages
 
-- [Home (pt-BR)](https://renanlido.me/): positioning, case studies with production metrics, tech stack, contact form
-- [Home (en)](https://renanlido.me/en): English version
-- [Blog](https://renanlido.me/blog): technical articles on mission-critical systems
+- [Home (pt-BR)](https://www.renanlido.me/): positioning, case studies with production metrics, tech stack, contact form
+- [Home (en)](https://www.renanlido.me/en): English version
+- [Projects](https://www.renanlido.me/#provas): [Priime](https://www.renanlido.me/projetos/priime), [Bilheteria Digital](https://www.renanlido.me/projetos/bilheteria), [Heineken](https://www.renanlido.me/projetos/heineken), [Embraer](https://www.renanlido.me/projetos/embraer)
+- [Blog](https://www.renanlido.me/blog): engineering articles on industrial automation, AI and computer vision
+- [Como programar um CLP com IA no Siemens TIA Portal](https://www.renanlido.me/blog/ia-clp-tia-portal)
+- [How to program a PLC with AI in Siemens TIA Portal](https://www.renanlido.me/en/blog/ia-clp-tia-portal)
 
 ## Contact
 

@@ -1,3 +1,4 @@
+import { PrismicPreview } from '@prismicio/next';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
@@ -10,12 +11,14 @@ import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { routing, type Locale } from '@/i18n/routing';
-import { bricolage, jetbrains } from '@/lib/fonts';
-import { JsonLd, personJsonLd, websiteJsonLd } from '@/lib/seo';
+import { JsonLd, pageMetadata, personJsonLd, websiteJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { cn } from '@/lib/utils';
+import { repositoryName } from '@/prismicio';
 
+import '@fontsource-variable/dm-sans/standard.css';
 import '../globals.css';
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,36 +34,13 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(site.url),
-    title: {
-      default: t('title'),
-      template: `%s — ${site.name}`,
-    },
-    description: t('description'),
-    alternates: {
-      canonical: locale === 'pt' ? '/' : '/en',
-      languages: {
-        'pt-BR': '/',
-        en: '/en',
-        'x-default': '/',
-      },
-    },
-    openGraph: {
-      type: 'website',
-      url: locale === 'pt' ? '/' : '/en',
-      siteName: 'renanlido.me',
-      title: t('title'),
+    ...pageMetadata({
+      locale: locale as Locale,
+      path: '/',
+      title: site.name + ' — ' + t('specialty'),
       description: t('description'),
-      locale: locale === 'pt' ? 'pt_BR' : 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: t('title'),
-      description: t('description'),
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    }),
+    robots: { index: true, follow: true },
   };
 }
 
@@ -83,42 +63,31 @@ export default async function LocaleLayout({
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={locale === 'pt' ? 'pt-BR' : 'en'}
       suppressHydrationWarning
-      className={cn(bricolage.variable, jetbrains.variable)}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-        <JsonLd
-          data={[
-            personJsonLd(locale as Locale),
-            websiteJsonLd(locale as Locale),
-          ]}
-        />
+        <JsonLd data={[personJsonLd(), websiteJsonLd(locale as Locale)]} />
       </head>
       <body className="min-h-svh">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <NextIntlClientProvider>
             <Header />
             <main id="conteudo">{children}</main>
             <Footer />
-            <EasterEggs
-              partyToast={tParty('toast')}
-              awayTitle={tParty('awayTitle')}
-            />
+            <EasterEggs partyToast={tParty('toast')} />
           </NextIntlClientProvider>
         </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && (
-          <>
-            <SpeedInsights />
-            <Analytics />
-          </>
-        )}
+        {process.env.NODE_ENV === 'production' &&
+          process.env.VERCEL === '1' && (
+            <>
+              <SpeedInsights />
+              <Analytics />
+            </>
+          )}
       </body>
+      <PrismicPreview repositoryName={repositoryName} />
     </html>
   );
 }
