@@ -1,0 +1,132 @@
+{
+  "id": "article",
+  "label": "Artigo",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Artigo": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "URL"
+        }
+      },
+      "title_pt": {
+        "type": "Text",
+        "config": {
+          "label": "Título"
+        }
+      },
+      "title_en": {
+        "type": "Text",
+        "config": {
+          "label": "Title"
+        }
+      },
+      "description_pt": {
+        "type": "Text",
+        "config": {
+          "label": "Resumo"
+        }
+      },
+      "description_en": {
+        "type": "Text",
+        "config": {
+          "label": "Summary"
+        }
+      },
+      "date": {
+        "type": "Date",
+        "config": {
+          "label": "Data original"
+        }
+      },
+      "minutes": {
+        "type": "Number",
+        "config": {
+          "label": "Minutos de leitura"
+        }
+      },
+      "image": {
+        "type": "Text",
+        "config": {
+          "label": "URL da capa"
+        }
+      },
+      "product": {
+        "type": "Text",
+        "config": {
+          "label": "Produto relacionado"
+        }
+      },
+      "blocks": {
+        "type": "Group",
+        "config": {
+          "label": "Conteúdo",
+          "fields": {
+            "kind": {
+              "type": "Select",
+              "config": {
+                "label": "Bloco",
+                "options": ["p", "h2", "quote", "bullet", "code", "signal"]
+              }
+            },
+            "pt": {
+              "type": "Text",
+              "config": {
+                "label": "Português"
+              }
+            },
+            "en": {
+              "type": "Text",
+              "config": {
+                "label": "English"
+              }
+            },
+            "code": {
+              "type": "Text",
+              "config": {
+                "label": "Código"
+              }
+            },
+            "lang": {
+              "type": "Text",
+              "config": {
+                "label": "Linguagem"
+              }
+            }
+          }
+        }
+      },
+      "references": {
+        "type": "Group",
+        "config": {
+          "label": "Referências",
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Nome"
+              }
+            },
+            "href": {
+              "type": "Text",
+              "config": {
+                "label": "Endereço HTTPS"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Divulgação": {
+      "linkedin": {
+        "type": "Text",
+        "config": {
+          "label": "Legenda para LinkedIn sem URL (deixe em branco para não divulgar)"
+        }
+      }
+    }
+  }
+}
