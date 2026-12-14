@@ -166,6 +166,15 @@
       "messageTooShort": "Write at least 10 characters."
     }
   },
+  "engagement": {
+    "article": "Like article",
+    "site": "Like site",
+    "undo": "Unlike",
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "views": "{count, plural, one {# visit} other {# visits}}",
+    "window": "One visit per browser every 30 minutes",
+    "failed": "Could not save your reaction. Please try again."
+  },
   "footer": {
     "top": "Back to top",
     "sourceHint": "Source code"

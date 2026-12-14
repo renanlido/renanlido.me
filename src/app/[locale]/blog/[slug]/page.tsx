@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
+import { Engagement } from '@/components/engagement';
 import { SignalDemo } from '@/components/signal-demo';
 import { cases } from '@/content/cases';
 import { Link } from '@/i18n/navigation';
@@ -108,7 +109,13 @@ function PostBody({ post }: { post: Post }) {
   );
 }
 
-function PostView({ post }: { post: Post }) {
+function PostView({
+  post,
+  preview = false,
+}: {
+  post: Post;
+  preview?: boolean;
+}) {
   const t = useTranslations('blog');
   const media = editorialMedia(post);
   const project = cases.find((item) => item.article === post.slug);
@@ -149,6 +156,11 @@ function PostView({ post }: { post: Post }) {
             </span>
           ))}
         </p>
+        {!preview && process.env.REDIS_URL && (
+          <div className="mt-5 min-h-11">
+            <Engagement key={post.slug} article={post.slug} />
+          </div>
+        )}
       </header>
 
       {media ? (
@@ -219,7 +231,7 @@ export default async function PostPage({
   const ref = await getPreviewRef();
   const post = await getPost(slug, ref);
   if (!post) notFound();
-  if (ref) return <PostView post={post} />;
+  if (ref) return <PostView post={post} preview />;
 
   return (
     <>

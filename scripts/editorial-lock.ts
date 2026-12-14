@@ -88,3 +88,10 @@ export function reserveDelivery(slug: string, digest: string) {
     value: receipt.shape.digest.parse(digest),
   });
 }
+
+export function reserveTabnews(slug: string, digest: string) {
+  api([endpoint, '--method', 'POST'], {
+    name: 'TABNEWS_' + marker(slug) + '_LOCK',
+    value: receipt.shape.digest.parse(digest),
+  });
+}

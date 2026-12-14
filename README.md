@@ -1,6 +1,6 @@
 # renanlido.me
 
-Portfólio de [Renan Oliveira](https://www.renanlido.me), engenheiro e arquiteto de software, fundador da Nextech Digital Solutions e criador do [PLCWare](https://plcware.io/pt).
+[Portfólio pessoal](https://www.renanlido.me) de engenharia e arquitetura de software, com projetos e artigos sobre automação industrial e o [PLCWare](https://plcware.io/pt).
 
 ## Stack
 
@@ -28,10 +28,17 @@ Variáveis (`.env`):
 | `RESEND_API_KEY`     | API key do Resend (obrigatória para o form)     |
 | `CONTACT_TO_EMAIL`   | Destino das mensagens (default: e-mail do site) |
 | `CONTACT_FROM_EMAIL` | Remetente verificado no Resend                  |
+| `REDIS_URL`          | Redis do servidor para visitas e curtidas       |
+
+## Visitas e curtidas
+
+Conecte um Redis dedicado à produção e refaça o build. Guarde a URL com TLS só no ambiente do servidor. Sem essa variável, os controles ficam ocultos. Use uma instância descartável separada em `TEST_REDIS_URL` para o teste de concorrência.
+
+O navegador guarda um identificador aleatório no armazenamento local. O Redis recebe um hash distinto por artigo e outro para o site. Cada um admite uma curtida reversível por navegador e uma visita a cada 30 minutos. Os dois idiomas compartilham os totais. A contagem começa na ativação, exclui o Live Preview e pode variar se o leitor trocar de navegador ou apagar dados locais.
 
 ## Blog e distribuição
 
-Use a skill [publicar-artigo](.agents/skills/publicar-artigo/SKILL.md) com `$publicar-artigo` no Codex ou `/publicar-artigo` no Claude Code. O [guia de publicação](BLOG.md) cobre a revisão de mídia no Prismic e o envio ao LinkedIn, GitHub e Substack por [diferentes agentes](BLOG.md#publicar-com-qualquer-agente). O blog lê os artigos publicados no [Prismic](https://2e99855d.prismic.io/) por padrão. `PRISMIC_REPOSITORY` permite substituir o identificador de `prismic.config.json`. O token de leitura `PRISMIC_ACCESS_TOKEN` só é necessário para APIs privadas.
+Use a skill [publicar-artigo](.agents/skills/publicar-artigo/SKILL.md) com `$publicar-artigo` no Codex ou `/publicar-artigo` no Claude Code. O [guia de publicação](BLOG.md) cobre a revisão de mídia no Prismic e o envio ao LinkedIn, GitHub, Substack e [TabNews](BLOG.md#tabnews) por [diferentes agentes](BLOG.md#publicar-com-qualquer-agente). O blog lê os artigos publicados no [Prismic](https://2e99855d.prismic.io/) por padrão. `PRISMIC_REPOSITORY` permite substituir o identificador de `prismic.config.json`. O token de leitura `PRISMIC_ACCESS_TOKEN` só é necessário para APIs privadas.
 
 ## Verificação
 

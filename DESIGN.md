@@ -1,6 +1,6 @@
-# Identidade de Renan Oliveira
+# Identidade visual do portfólio
 
-A abertura apresenta Renan, a experiência em engenharia e arquitetura de software e dois caminhos para o visitante conhecer os projetos ou iniciar uma conversa. Os objetos na mesa dão acesso a exemplos do trabalho.
+A abertura apresenta o autor e sua experiência em engenharia e arquitetura de software. O visitante pode explorar os projetos ou iniciar uma conversa. Os objetos na mesa dão acesso a exemplos do trabalho.
 
 ## Cores e tipografia
 
@@ -27,7 +27,7 @@ A abertura apresenta Renan, a experiência em engenharia e arquitetura de softwa
 
 Os ícones de tecnologia vêm de [Simple Icons](https://github.com/simple-icons/simple-icons) e [Lucide](https://lucide.dev/). Usamos símbolos funcionais para protocolos e ferramentas sem marca adequada ao tamanho das teclas. A letra lambda é um desenho local.
 
-As [capas](public/projetos/) e a [mesa](public/mesa.webp) são ilustrações geradas para o site. As cenas e o trecho de código no monitor são ilustrativos. O [livro de Java](public/livro-java.svg), as peças de papel e o [aplicativo de inventário](public/inventario.svg) são ilustrações inspiradas nas lembranças de Renan.
+As [capas](public/projetos/) e a [mesa](public/mesa.webp) são ilustrações geradas para o site. As cenas e o trecho de código no monitor são ilustrativos. O [livro de Java](public/livro-java.svg), as peças de papel e o [aplicativo de inventário](public/inventario.svg) são ilustrações inspiradas nas lembranças do autor.
 
 A ilustração do PLCWare usa o [mascote do produto](https://plcware.io/mascote-clp.svg) e um diagrama vetorial decorativo.
 

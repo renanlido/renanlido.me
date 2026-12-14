@@ -166,6 +166,15 @@
       "messageTooShort": "Escreva pelo menos 10 caracteres."
     }
   },
+  "engagement": {
+    "article": "Curtir artigo",
+    "site": "Curtir site",
+    "undo": "Desfazer curtida",
+    "likes": "{count, plural, =0 {0 curtidas} one {# curtida} other {# curtidas}}",
+    "views": "{count, plural, =0 {0 visitas} one {# visita} other {# visitas}}",
+    "window": "Uma visita por navegador a cada 30 minutos",
+    "failed": "Não foi possível salvar. Tente novamente."
+  },
   "footer": {
     "top": "Voltar ao topo",
     "sourceHint": "Código do site"

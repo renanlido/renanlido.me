@@ -2,9 +2,9 @@
 
 > Renan Luiz de Oliveira (renanlido) is a software engineer and architect. He designs distributed systems, builds web and mobile applications, and develops products for industrial automation and AI.
 
-Renan created [PLCWare](https://plcware.io/en), a commercial software product used by engineers around the world to connect AI agents with Siemens TIA Portal for industrial automation projects.
+He created [PLCWare](https://plcware.io/en), a commercial software product used by engineers around the world to connect AI agents with Siemens TIA Portal for industrial automation projects.
 
-Renan started coding in 2009, began his professional software career in 2021 and founded Nextech Digital Solutions in 2022. His projects include work for Embraer, Heineken, Priime and Bilheteria Digital. Based in Três Rios, Brazil. Available for contracts and consulting worldwide.
+He started coding in 2009, began his professional software career in 2021 and founded Nextech Digital Solutions in 2022. His projects include work for Embraer, Heineken, Priime and Bilheteria Digital. Based in Três Rios, Brazil. Available for contracts and consulting worldwide.
 
 ## Pages
 
@@ -17,6 +17,6 @@ Renan started coding in 2009, began his professional software career in 2021 and
 
 ## Contact
 
-- Email: renanlido@yahoo.com.br
+- [Contact form](https://www.renanlido.me/en#contato)
 - GitHub: https://github.com/renanlido
 - LinkedIn: https://www.linkedin.com/in/renanlido/
