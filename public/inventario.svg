@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle r="1.2" cx="2" cy="2" fill="#548a8b"/>
+    </pattern>
+    <g id="mark" stroke-width="5">
+      <path d="M0 0H23V23H0Z" fill="#fff9ed"/>
+      <path d="M9 9H14V14H9Z"/>
+    </g>
+  </defs>
+  <rect width="340" height="340" fill="#a9d2cd"/>
+  <rect width="340" height="340" fill="url(#dots)"/>
+  <g stroke="#1a2834" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="#fff9ed">
+    <g transform="rotate(-9 130 160)">
+      <rect x="40" y="75" rx="9" width="218" height="158" fill="#1a2834"/>
+      <rect x="33" y="65" rx="9" width="218" height="158"/>
+      <path d="M33 95H251"/>
+      <path d="M48 80H49M60 80H61M72 80H73" stroke-width="6"/>
+      <path d="M73 127L123 146L123 196L73 177Z" fill="#ffa775"/>
+      <path d="M123 146L164 127V176L123 196Z" fill="#ff753c"/>
+      <path d="M73 127L114 108L164 127L123 146Z" fill="#ffd6ad"/>
+      <path d="M94 118L143 137V151M85 162L103 169"/>
+    </g>
+    <g transform="rotate(10 228 186)">
+      <rect x="160" y="100" width="120" height="207" rx="20" fill="#1a2834"/>
+      <rect x="155" y="94" width="120" height="205" rx="20"/>
+      <path d="M202 107H228M203 286H228"/>
+      <rect x="165" y="119" width="100" height="153" rx="6" fill="#cdeae3"/>
+      <use href="#mark" x="181" y="154"/>
+      <use href="#mark" x="225" y="154"/>
+      <use href="#mark" x="181" y="198"/>
+      <path d="M214 152V164M213 176V187H190M181 187H183M224 187H242V197H248M215 198H224V209H239V222M248 212V218M215 220H225" stroke-width="5"/>
+      <path d="M158 193H272" stroke="#f6451d" stroke-width="5"/>
+      <circle cx="215" cy="248" r="14" fill="#ff753c"/>
+      <path d="M209 248L213 252L222 243" stroke-width="3"/>
+    </g>
+    <path d="M280 86L302 70M267 72L275 49M292 101L317 99M99 267L117 248M113 280L121 286L138 266" fill="none"/>
+  </g>
+</svg>

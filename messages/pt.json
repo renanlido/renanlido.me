@@ -1,9 +1,8 @@
 {
   "meta": {
-    "description": "Forward Deployed Engineer (FDE) e criador do PLCWare. Integro agentes de IA ao Siemens TIA Portal e automatizo operações portuárias com visão computacional.",
+    "description": "Renan Oliveira, engenheiro e arquiteto de software. Fundador da Nextech Digital Solutions e criador do PLCWare. Sistemas distribuídos, aplicações web, mobile e IA.",
     "blogTitle": "Artigos sobre IA, automação e engenharia de software",
-    "blogDescription": "Como programar CLPs com IA, ler placas com OCR e processar ingressos em escala. Decisões de engenharia explicadas por Renan Oliveira.",
-    "specialty": "Automação industrial com IA"
+    "blogDescription": "Como programar CLPs com IA, ler placas com OCR e processar ingressos em escala. Decisões de engenharia explicadas por Renan Oliveira."
   },
   "nav": {
     "cases": "Projetos",
@@ -17,18 +16,88 @@
     "home": "Início"
   },
   "hero": {
-    "status": "Disponível para novos projetos",
-    "lede": "Uso visão computacional para automatizar a entrada de caminhões em três terminais portuários da Bahia. Criei o <product>PLCWare</product> para ajudar engenheiros a programar CLPs em linguagem natural.",
+    "lede": "Programo desde 2009. Já criei aplicativos, modernizei sistemas de grandes empresas e fundei a Nextech Digital Solutions. Também sou o criador do <product>PLCWare</product>, uma ferramenta de IA para automação industrial usada em vários países.",
     "ctaPrimary": "Vamos conversar",
     "ctaSecondary": "Ver projetos",
     "clientsLabel": "Empresas com quem já trabalhei",
     "clientLink": "Ver projeto para {client}",
-    "lineOne": "Automação com IA,",
-    "lineTwo": "do porto à fábrica.",
     "desk": "Explore a mesa de trabalho",
     "lamp": "Acender ou apagar a luminária",
     "notebook": "Meu caderno",
     "reading": "Ler artigos sobre software em produção"
+  },
+  "career": {
+    "name": "Minha trajetória",
+    "close": "Fechar caderno",
+    "previous": "Página anterior",
+    "next": "Próxima página",
+    "index": "Capítulos",
+    "page": "Página {current} de {total}",
+    "projects": "Ver projetos",
+    "portrait": {
+      "label": "Papel",
+      "caption": "Renan Oliveira, Três Rios · RJ",
+      "title": "Meu computador era de papel.",
+      "story": "Eu tinha uns 12 ou 13 anos quando fiz um curso de montagem, manutenção e redes na Microlions. Queria praticar em casa, mas não tinha dinheiro pra comprar um computador.",
+      "detail": "Então eu escrevia o nome de cada peça num pedaço de papel e montava tudo em cima da cama. Pra treinar com peças de verdade, me oferecia pra consertar de graça o computador de quem precisasse.",
+      "reveal": "Ver meu PC de papel",
+      "return": "Voltar à foto",
+      "parts": "Peças de papel sobre a cama",
+      "board": "Placa-mãe",
+      "power": "Fonte",
+      "video": "Placa de vídeo"
+    },
+    "book": {
+      "label": "Java",
+      "caption": "2005 ou 2006?",
+      "title": "O presente do meu primo.",
+      "story": "Na época dos consertos, ganhei de um primo o livro de Java dos Deitel. Foi em 2005 ou 2006, se bem me lembro. Sou péssimo com datas, mas o livro eu guardo até hoje.",
+      "detail": "No programa Jovem Aprendiz, pude trabalhar perto do pessoal de TI e conhecer melhor o hardware. Mas foi mais tarde, trabalhando num escritório de contabilidade, que comecei a entender a lógica por trás daquelas linhas de código."
+    },
+    "code": {
+      "label": "Lógica",
+      "caption": "Um exemplo de teste de mesa",
+      "title": "Dessa vez, eu era o computador.",
+      "story": "Nessa época, eu baixava apostilas de algoritmos e Portugol e acompanhava as aulas do Macoratti e do Gustavo Guanabara. Numa das apostilas, encontrei um exercício que me levou de volta ao papel.",
+      "detail": "Era o teste de mesa. Eu fazia o trabalho do computador, lendo uma instrução por vez e anotando o valor das variáveis. Meus programas ainda faziam pouca coisa, mas eu já sabia explicar cada passo.",
+      "step": "Passo"
+    },
+    "study": {
+      "label": "Web",
+      "caption": "Uma aula puxava a outra",
+      "title": "O caminho de um clique.",
+      "story": "Nas aulas do Guanabara, passei dos exercícios no papel para as primeiras páginas em HTML, JavaScript e PHP. Com o Diego Fernandes, na Rocketseat, aprendi a acompanhar o que acontecia depois de um clique, da tela ao servidor e de volta.",
+      "detail": "Já o curso de Clean Architecture do Rodrigo Branas me fez pensar nas peças de novo. Se amanhã eu trocar o serviço que está por trás de um botão, o que mais vou precisar mudar?",
+      "reveal": "Outras aulas que me marcaram",
+      "notes": "Na Bóson Treinamentos, estudei Active Directory e C++. Assisti a muitas aulas do CFB Cursos. Na Udemy, fui de PHP, MVC, MySQL e orientação a objetos a Docker, Go e Rust."
+    },
+    "first": {
+      "label": "2021",
+      "caption": "Meu primeiro emprego como dev",
+      "title": "A loja voltou a vender.",
+      "story": "Em 2021, consegui meu primeiro emprego como desenvolvedor, na Marlin. Numa loja virtual, precisei investigar justamente o que acontecia depois de um clique. Os clientes apertavam o botão de pagar e a compra não passava.",
+      "detail": "Segui o caminho do pedido até encontrar as falhas na integração com o serviço de pagamento. Assim que corrigi o problema, a loja voltou a vender.",
+      "reveal": "Outros projetos na Marlin",
+      "notes": "Otimizei páginas que passaram de 65 para 99 pontos no Lighthouse e comecei a desenvolver um aplicativo de inventário que lia códigos QR."
+    },
+    "company": {
+      "label": "2022",
+      "caption": "Nos portos da Bahia",
+      "title": "Da tela à cancela.",
+      "story": "Em 2022, fundei a Nextech Digital Solutions e passei a projetar sistemas com as equipes dos clientes. Em um desses projetos, tudo começava com a chegada de um caminhão.",
+      "detail": "Com a equipe da Priime, integrei a leitura de placas ao controle das cancelas de três terminais portuários na Bahia. Gosto de ver o código sair da tela. Basta um caminhão passar pra ver o resultado.",
+      "reveal": "Outros projetos da Nextech",
+      "notes": "Trabalhei nos sistemas de cálculo de custos da Embraer e de resgate de cupons da Heineken. Na Bilheteria Digital, reduzi de horas para minutos o envio dos ingressos às catracas."
+    },
+    "product": {
+      "label": "Hoje",
+      "caption": "PLCWare, meu produto",
+      "title": "Do papel ao PLCWare.",
+      "story": "Em que condições a cancela pode abrir? É o tipo de pergunta que um engenheiro precisa transformar em código. Criei o PLCWare pra que ele possa descrever a tarefa em palavras e revisar a lógica gerada pela IA.",
+      "detail": "Hoje, engenheiros de vários países usam o PLCWare. E a hora de revisar o código me lembra aquele teste de mesa. Se eu seguir essas instruções, uma por uma, o que vai acontecer?",
+      "reveal": "O que estudo hoje",
+      "notes": "Curso Engenharia de Software na Estácio e estudo como aplicar IA aos problemas que encontro nas empresas."
+    }
   },
   "cases": {
     "title": "Projetos em destaque",
@@ -50,9 +119,11 @@
   },
   "arsenal": {
     "title": "Sobre mim",
-    "intro": "Gosto de ver o código sair da tela. Pode ser uma cancela que abre para um caminhão ou uma catraca que libera a entrada de um torcedor.",
-    "bio": "Sou engenheiro de software. Trabalho com as equipes que usam os sistemas no dia a dia, das primeiras decisões de arquitetura à implantação. Programo desde 2009 e atendo grandes empresas desde 2021. Em 2022, fundei a Nextech Digital Solutions. Hoje trabalho de Três Rios, no interior do Rio de Janeiro, com equipes no Brasil e no exterior.",
-    "stack": "Tecnologias que uso"
+    "intro": "Gosto de trabalhar perto de quem usa o software.",
+    "bio": "De Três Rios, no interior do Rio de Janeiro, trabalho com equipes no Brasil e no exterior. Acompanho o projeto da primeira conversa à implantação. Na Bilheteria Digital, por exemplo, mudei a forma de enviar os ingressos às catracas. A equipe continuou usando o sistema que já conhecia e passou a fazer em minutos o que levava horas.",
+    "stack": "Tecnologias que uso",
+    "keyboard": "Teclado de tecnologias",
+    "list": "Lista por categoria"
   },
   "blog": {
     "title": "Artigos",

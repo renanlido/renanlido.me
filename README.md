@@ -1,6 +1,6 @@
 # renanlido.me
 
-Portfólio de [Renan Oliveira](https://www.renanlido.me), Forward Deployed Engineer (FDE) e criador do [PLCWare](https://plcware.io/pt). **Automação com IA, do porto à fábrica.**
+Portfólio de [Renan Oliveira](https://www.renanlido.me), engenheiro e arquiteto de software, fundador da Nextech Digital Solutions e criador do [PLCWare](https://plcware.io/pt).
 
 ## Stack
 

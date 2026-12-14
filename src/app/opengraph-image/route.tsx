@@ -37,7 +37,7 @@ export async function GET() {
           <span style={{ color: '#ff723d' }}>.</span>
         </div>
         <div style={{ fontSize: 32, color: '#d3d2d1', marginTop: 16 }}>
-          {site.jobTitle}
+          {site.jobTitle.pt}
         </div>
       </div>
       <div

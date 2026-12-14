@@ -52,7 +52,7 @@ export function pageMetadata({
   };
 }
 
-export function personJsonLd() {
+export function personJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -61,7 +61,7 @@ export function personJsonLd() {
     image: `${site.url}/renan-oliveira.jpeg`,
     alternateName: [site.fullName, site.handle],
     url: site.url,
-    jobTitle: site.jobTitle,
+    jobTitle: site.jobTitle[locale],
     email: `mailto:${site.email}`,
     worksFor: {
       '@type': 'Organization',
@@ -117,7 +117,7 @@ export function profilePageJsonLd(locale: Locale) {
     '@type': 'ProfilePage',
     url: pageUrls('/')[locale],
     inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
-    mainEntity: personJsonLd(),
+    mainEntity: personJsonLd(locale),
     mentions: {
       '@type': 'SoftwareApplication',
       name: 'PLCWare',

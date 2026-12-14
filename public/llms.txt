@@ -1,10 +1,10 @@
 # renanlido.me
 
-> Renan Luiz de Oliveira (renanlido) is a Forward Deployed Engineer (FDE). He designs and deploys software for industrial automation, 24/7 port terminals, computer vision, stadium access control and high-volume campaigns.
+> Renan Luiz de Oliveira (renanlido) is a software engineer and architect. He designs distributed systems, builds web and mobile applications, and develops products for industrial automation and AI.
 
 Renan created [PLCWare](https://plcware.io/en), a commercial software product used by engineers around the world to connect AI agents with Siemens TIA Portal for industrial automation projects.
 
-Renan has been writing code since 2009, serves enterprise clients (Embraer, Heineken, Priime, Bilheteria Digital) since 2021, and founded Nextech Digital Solutions in 2022. Based in Três Rios, Brazil. Available for contracts and consulting worldwide.
+Renan started coding in 2009, began his professional software career in 2021 and founded Nextech Digital Solutions in 2022. His projects include work for Embraer, Heineken, Priime and Bilheteria Digital. Based in Três Rios, Brazil. Available for contracts and consulting worldwide.
 
 ## Pages
 

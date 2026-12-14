@@ -14,10 +14,13 @@
   display: flex;
   align-items: center;
   gap: 0.95rem;
+  text-align: left;
+  border-radius: 2rem 0.4rem 0.4rem 2rem;
 }
 .headshot {
   position: relative;
   flex-shrink: 0;
+  display: block;
   width: clamp(3.3rem, 4.5vw, 4.25rem);
 }
 .headshot img {
@@ -26,35 +29,54 @@
 }
 .headshot > span {
   position: absolute;
-  bottom: 1%;
-  right: 1%;
-  border: 3px solid var(--color-bg);
-  background: var(--color-ok);
-  width: 25%;
+  bottom: -3%;
+  right: -4%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-bg);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  width: 36%;
   aspect-ratio: 1;
   border-radius: 50%;
+  transition: transform 220ms var(--ease-out-quart);
+}
+.headshot svg {
+  width: 76%;
+  height: 76%;
+  stroke-width: 2.6;
+}
+.byline:is(:hover, :focus-visible) .headshot > span {
+  transform: rotate(90deg) scale(1.13);
+}
+.byline:is(:hover, :focus-visible) .story-link {
+  color: var(--color-primary);
 }
 .author {
+  display: block;
   font-size: clamp(1.2rem, 1.53vw, 1.4rem);
   line-height: 1.2;
   font-weight: 620;
   letter-spacing: -0.025em;
 }
-.profession {
+.story-link {
+  display: flex;
+  align-items: center;
+  gap: 0.24rem;
   color: var(--color-muted);
   margin-top: 0.22rem;
-  font-size: clamp(0.95rem, 1.2vw, 1.075rem);
-  text-wrap: balance;
+  font-size: 1rem;
   line-height: 1.35;
+  transition: color 200ms;
 }
 .hero h1 {
-  font-size: clamp(1.7rem, 10.5cqw, 4.15rem);
+  font-size: clamp(1.65rem, 9.6cqw, 4.15rem);
   letter-spacing: -0.033em;
   font-weight: 550;
   line-height: 1.08;
   margin: 2rem 0 0 -0.046em;
   width: fit-content;
-  text-wrap: auto;
+  text-wrap: balance;
 }
 .hero-summary {
   color: var(--color-muted);
@@ -388,7 +410,7 @@
   .author {
     font-size: 1.1rem;
   }
-  .profession {
+  .story-link {
     font-size: clamp(0.795rem, 3.44vw, 0.97rem);
     line-height: 1.28;
   }

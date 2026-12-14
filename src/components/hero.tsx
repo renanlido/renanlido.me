@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { site } from '@/lib/site';
 
+import { CareerBook } from './career-book';
 import { Desk } from './desk';
 
 const brands = [...cases].reverse();
@@ -19,30 +20,8 @@ export function Hero() {
     <section id="inicio" className="overflow-clip">
       <div className="wrap hero">
         <div className="hero-copy">
-          <div className="byline">
-            <div className="headshot">
-              <Image
-                src="/renan-oliveira.jpeg"
-                alt=""
-                width={400}
-                height={400}
-                unoptimized
-                preload
-              />
-              <span title={t('status')}>
-                <span className="sr-only">{t('status')}</span>
-              </span>
-            </div>
-            <div>
-              <p className="author">{site.name}</p>
-              <p className="profession">{site.jobTitle}</p>
-            </div>
-          </div>
-          <h1>
-            {t('lineOne')}
-            <br />
-            {t('lineTwo')}
-          </h1>
+          <CareerBook />
+          <h1>{site.jobTitle[locale] + '.'}</h1>
           <p className="hero-summary">
             {t.rich('lede', {
               product: (name) => (

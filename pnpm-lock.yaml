@@ -7,6 +7,9 @@ settings:
 importers:
   .:
     dependencies:
+      '@fontsource-variable/caveat':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/dm-sans':
         specifier: ^5.3.1
         version: 5.3.1
@@ -52,6 +55,9 @@ importers:
       resend:
         specifier: ^6.17.2
         version: 6.17.2(@react-email/render@2.0.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
+      simple-icons:
+        specifier: ^16.41.0
+        version: 16.41.0
       tailwind-merge:
         specifier: ^3.4.0
         version: 3.6.0
@@ -673,6 +679,12 @@ packages:
         integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==,
       }
     engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+
+  '@fontsource-variable/caveat@5.3.1':
+    resolution:
+      {
+        integrity: sha512-8fgFbsdZ9haWtTiHyBpojgjfTp+fKiy6zJYS7dLCFS9eY5gm+qbmBk/+u4V0OhfXHR3mokwuyOq5NLqG88rVHA==,
+      }
 
   '@fontsource-variable/dm-sans@5.3.1':
     resolution:
@@ -4862,6 +4874,13 @@ packages:
       }
     engines: { node: '>=14' }
 
+  simple-icons@16.41.0:
+    resolution:
+      {
+        integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==,
+      }
+    engines: { node: '>=0.12.18' }
+
   slice-ansi@7.1.2:
     resolution:
       {
@@ -5698,6 +5717,8 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
+
+  '@fontsource-variable/caveat@5.3.1': {}
 
   '@fontsource-variable/dm-sans@5.3.1': {}
 
@@ -8136,6 +8157,8 @@ snapshots:
       side-channel-weakmap: 1.0.2
 
   signal-exit@4.1.0: {}
+
+  simple-icons@16.41.0: {}
 
   slice-ansi@7.1.2:
     dependencies:

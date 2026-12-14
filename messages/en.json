@@ -1,9 +1,8 @@
 {
   "meta": {
-    "description": "Forward Deployed Engineer (FDE) and creator of PLCWare. I connect AI agents to Siemens TIA Portal and automate port operations with computer vision.",
+    "description": "Renan Oliveira, software engineer and architect. Founder of Nextech Digital Solutions and creator of PLCWare. Distributed systems, web and mobile apps, and AI.",
     "blogTitle": "Articles on AI, automation and software engineering",
-    "blogDescription": "Renan Oliveira explains how to program PLCs with AI, read truck plates with OCR and handle ticketing at scale.",
-    "specialty": "AI for Industrial Automation"
+    "blogDescription": "Renan Oliveira explains how to program PLCs with AI, read truck plates with OCR and handle ticketing at scale."
   },
   "nav": {
     "cases": "Projects",
@@ -17,18 +16,88 @@
     "home": "Home"
   },
   "hero": {
-    "status": "Available for new projects",
-    "lede": "I use computer vision to automate truck entry at three port terminals in Bahia, Brazil. I built <product>PLCWare</product> to help engineers program PLCs in plain language.",
+    "lede": "I’ve been coding since 2009. I’ve built mobile apps, modernized software for large companies and founded Nextech Digital Solutions. I also created <product>PLCWare</product>, an AI tool for industrial automation used in several countries.",
     "ctaPrimary": "Let's talk",
     "ctaSecondary": "View projects",
     "clientsLabel": "Companies I’ve worked with",
     "clientLink": "View project for {client}",
-    "lineOne": "AI automation for",
-    "lineTwo": "ports and factories.",
     "desk": "Explore my desk",
     "lamp": "Switch the desk lamp on or off",
     "notebook": "My notebook",
     "reading": "Read articles about software in production"
+  },
+  "career": {
+    "name": "My story",
+    "close": "Close notebook",
+    "previous": "Previous page",
+    "next": "Next page",
+    "index": "Chapters",
+    "page": "Page {current} of {total}",
+    "projects": "View projects",
+    "portrait": {
+      "label": "Paper",
+      "caption": "Renan Oliveira, Três Rios · Brazil",
+      "title": "My computer was made of paper.",
+      "story": "I was about 12 or 13 when I took a course at Microlions on building, repairing and networking computers. I wanted to practice at home, but I couldn’t afford a computer.",
+      "detail": "So I wrote the name of each part on a scrap of paper and put my computer together on my bed. To practice with real parts, I offered to fix people’s computers for free.",
+      "reveal": "See my paper PC",
+      "return": "Back to my photo",
+      "parts": "Paper computer parts on my bed",
+      "board": "Mainboard",
+      "power": "Power",
+      "video": "Graphics card"
+    },
+    "book": {
+      "label": "Java",
+      "caption": "2005 or 2006?",
+      "title": "A gift from my cousin.",
+      "story": "Around the time I was fixing computers, a cousin of mine gave me a book on Java by the Deitels. I think it was 2005 or 2006. I’m terrible with dates, but I still have the book.",
+      "detail": "As an apprentice, I kept learning about hardware from the IT team. It was later, while working at an accounting firm, that I began to understand the logic behind those lines of code."
+    },
+    "code": {
+      "label": "Logic",
+      "caption": "An example of a desk check",
+      "title": "This time, I was the computer.",
+      "story": "I’d download guides to algorithms and Portugol, a way to write pseudocode in Portuguese, and watch lessons by Macoratti and Gustavo Guanabara. An exercise in one of those guides brought me back to paper.",
+      "detail": "It taught me how to do a desk check. I’d read one instruction at a time and write down the value of each variable. My programs didn’t do much yet, but I could explain how they worked, line by line.",
+      "step": "Step"
+    },
+    "study": {
+      "label": "Web",
+      "caption": "One lesson led to another",
+      "title": "Following a click.",
+      "story": "Guanabara’s classes took me from exercises on paper to my first web pages in HTML, JavaScript and PHP. Later, at Rocketseat, Diego Fernandes taught me to follow a click from the screen to the server and back.",
+      "detail": "Rodrigo Branas’s Clean Architecture course got me thinking about parts again. If I replace the service behind a button tomorrow, what else will I have to change?",
+      "reveal": "More lessons that stuck with me",
+      "notes": "At Bóson Treinamentos I studied Active Directory and C++. I watched hours of lessons from CFB Cursos. On Udemy I studied PHP, MVC, MySQL, object-oriented programming, Docker, Go and Rust."
+    },
+    "first": {
+      "label": "2021",
+      "caption": "At Marlin in 2021",
+      "title": "Orders started coming in again.",
+      "story": "In 2021, I got my first job as a developer at Marlin. At an online store, I had to figure out exactly what happened after a click. Customers were hitting the payment button, but their orders weren’t going through.",
+      "detail": "I traced the orders to the payment service and found the problems in the integration. Once I fixed them, orders started coming in again.",
+      "reveal": "More work at Marlin",
+      "notes": "I helped raise Lighthouse scores from 65 to 99 and started building an inventory app that scanned QR codes."
+    },
+    "company": {
+      "label": "2022",
+      "caption": "At the ports of Bahia",
+      "title": "From a screen to a gate.",
+      "story": "In 2022, I founded Nextech Digital Solutions and started designing entire systems with my clients’ teams. On one of those projects, the whole process started when a truck pulled up.",
+      "detail": "At three port terminals in Bahia, I worked with Priime to connect license plate recognition to the gate controls. I love seeing my code at work beyond the screen every time a truck drives through.",
+      "reveal": "More work at Nextech",
+      "notes": "I worked on cost calculations for Embraer and coupon redemption for Heineken. At Bilheteria Digital, I cut the time it took to send ticket data to turnstiles from hours to minutes."
+    },
+    "product": {
+      "label": "Now",
+      "caption": "PLCWare, my own product",
+      "title": "From paper to PLCWare.",
+      "story": "Under what conditions should a gate open? That’s the kind of question engineers have to translate into code. I built PLCWare so they can describe what a machine should do in their own words and review the logic AI generates.",
+      "detail": "Engineers in several countries now use PLCWare. That review reminds me of the desk check I learned from a booklet years ago. If I follow these instructions one by one, what will happen?",
+      "reveal": "What I’m studying now",
+      "notes": "I’m pursuing a software engineering degree at Estácio and studying how AI can help solve problems I see in the companies I work with."
+    }
   },
   "cases": {
     "title": "Selected projects",
@@ -50,9 +119,11 @@
   },
   "arsenal": {
     "title": "About me",
-    "intro": "I like seeing what happens when code leaves the screen. A gate opens for a truck. A turnstile lets a fan into a stadium.",
-    "bio": "I’m a software engineer. I work alongside the people who use these systems every day, from the first architecture decisions through deployment. I’ve been writing code since 2009 and working with enterprise clients since 2021. In 2022, I founded Nextech Digital Solutions. I work with teams in Brazil and abroad from Três Rios, Rio de Janeiro.",
-    "stack": "Technologies I use"
+    "intro": "I like working closely with the people who use my software.",
+    "bio": "From Três Rios, in the state of Rio de Janeiro, I work with teams in Brazil and abroad. I stay involved from the first conversation through deployment. At Bilheteria Digital, for example, I changed how tickets reached the turnstiles. The team kept the system they knew, and a job that took hours now takes minutes.",
+    "stack": "Technologies I use",
+    "keyboard": "Technology keyboard",
+    "list": "List by category"
   },
   "blog": {
     "title": "Articles",

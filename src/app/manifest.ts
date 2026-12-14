@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Renan Oliveira — renanlido.me',
     short_name: 'renanlido.me',
-    description: `${site.jobTitle}. Automação industrial com IA. Criador do PLCWare.`,
+    description: `${site.jobTitle.pt}. Fundador da Nextech Digital Solutions e criador do PLCWare.`,
     start_url: '/',
     display: 'browser',
     background_color: '#090909',

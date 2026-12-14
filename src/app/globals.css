@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './hero.css';
+@import './career.css';
 @import './projects.css';
+@import './technologies.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

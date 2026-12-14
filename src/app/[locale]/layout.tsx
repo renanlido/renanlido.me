@@ -16,6 +16,7 @@ import { site } from '@/lib/site';
 import { repositoryName } from '@/prismicio';
 
 import '@fontsource-variable/dm-sans/standard.css';
+import '@fontsource-variable/caveat';
 import '../globals.css';
 
 export const revalidate = 60;
@@ -37,7 +38,7 @@ export async function generateMetadata({
     ...pageMetadata({
       locale: locale as Locale,
       path: '/',
-      title: site.name + ' — ' + t('specialty'),
+      title: site.name + ' — ' + site.jobTitle[locale as Locale],
       description: t('description'),
     }),
     robots: { index: true, follow: true },
@@ -68,7 +69,12 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <JsonLd data={[personJsonLd(), websiteJsonLd(locale as Locale)]} />
+        <JsonLd
+          data={[
+            personJsonLd(locale as Locale),
+            websiteJsonLd(locale as Locale),
+          ]}
+        />
       </head>
       <body className="min-h-svh">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>

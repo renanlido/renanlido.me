@@ -13,6 +13,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@prismicio/client": "^7.23.1",
     "@prismicio/next": "^3.0.0",
@@ -28,6 +29,7 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "resend": "^6.17.2",
+    "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.4.3"
   },

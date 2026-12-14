@@ -3,7 +3,10 @@ export const site = {
   name: 'Renan Oliveira',
   fullName: 'Renan Luiz de Oliveira',
   handle: 'renanlido',
-  jobTitle: 'Forward Deployed Engineer (FDE)',
+  jobTitle: {
+    pt: 'Engenheiro e arquiteto de software',
+    en: 'Software engineer and architect',
+  },
   plcware: 'https://plcware.io/',
   email: 'renanlido@yahoo.com.br',
   whatsapp: 'https://api.whatsapp.com/send?phone=5524981655382',

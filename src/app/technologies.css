@@ -1,0 +1,211 @@
+.tech {
+  container-type: inline-size;
+  min-width: 0;
+  --plate: #d0cfca;
+  --rim: #b1afa9;
+  --face: #fffefa;
+  --edge: #e2e1dc;
+  --legend: #53534f;
+  --glint: #fff;
+  --groove: #817f7959;
+  --tone: #171616;
+}
+
+.dark .tech {
+  --plate: #1a1919;
+  --rim: #3b3939;
+  --face: #302f30;
+  --edge: #222122;
+  --legend: #cbc9c8;
+  --glint: #ffffff29;
+  --groove: #000b;
+  --tone: #fff;
+}
+
+#tecnologias {
+  scroll-margin-top: 1.5rem;
+}
+.tech-toolbar,
+.tech-usage > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.tech-toolbar {
+  margin-bottom: 1.35rem;
+  flex-wrap: nowrap;
+}
+
+.tech-keys {
+  --columns: 7;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: clamp(0.36rem, 1.3cqw, 0.58rem);
+  padding: clamp(0.55rem, 2.3cqw, 0.95rem);
+  border: 1px solid var(--rim);
+  border-radius: clamp(0.9rem, 3.5cqw, 1.45rem);
+  background: var(--plate);
+  box-shadow:
+    inset 0 1px var(--glint),
+    inset 0 -2px #0002,
+    0 2px 0 var(--rim),
+    0 8px 16px -9px #0005;
+}
+
+.tech-keys button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: clamp(0.15rem, 0.9cqw, 0.32rem);
+  height: clamp(3.25rem, 11.5cqw, 4.3rem);
+  margin-bottom: 0.19rem;
+  border-radius: clamp(0.45rem, 1.7cqw, 0.7rem);
+  background: linear-gradient(
+    175deg,
+    var(--face) 20%,
+    color-mix(in srgb, var(--edge) 50%, var(--face))
+  );
+  color: var(--legend);
+  box-shadow:
+    inset 0 1px 0 var(--glint),
+    0 3px 0 var(--edge),
+    0 4px 1px 1px var(--groove);
+  font-size: clamp(0.64rem, 1.98cqw, 0.76rem);
+  font-weight: 510;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  transition:
+    transform 150ms var(--ease-out-quart),
+    box-shadow 150ms,
+    color 150ms;
+}
+
+.tech-keys svg {
+  width: clamp(1.3rem, 4.55cqw, 1.72rem);
+  height: clamp(1.3rem, 4.55cqw, 1.72rem);
+  transition:
+    transform 180ms var(--ease-out-quart),
+    color 160ms;
+}
+
+.tech-keys
+  button:is([aria-label='Go'], [aria-label='PHP'], [aria-label='MySQL'])
+  svg {
+  width: clamp(1.65rem, 5.5cqw, 2.15rem);
+  height: clamp(1.65rem, 5.5cqw, 2.15rem);
+  margin-block: clamp(-0.215rem, -0.475cqw, -0.175rem);
+}
+
+.tech-keys button[aria-checked='true'] {
+  transform: translateY(2px);
+  color: var(--color-ink);
+  font-weight: 650;
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-primary),
+    0 1px var(--edge),
+    0 2px 1px 1px var(--groove);
+}
+
+.tech-keys button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 3px var(--groove);
+}
+
+.tech-keys button:focus-visible {
+  outline-offset: 1px;
+}
+
+.tech-keys button[aria-checked='true'] svg,
+.tech-list svg:first-child {
+  color: color-mix(in srgb, var(--brand) 68%, var(--tone));
+}
+
+@media (hover: hover) {
+  .tech-keys button:hover:not(:active):not([aria-checked='true']) {
+    transform: translateY(-2px);
+    color: var(--color-ink);
+  }
+  .tech-keys button:hover svg {
+    transform: scale(1.12);
+    color: color-mix(in srgb, var(--brand) 75%, var(--tone));
+  }
+}
+
+.tech-readout {
+  margin-top: 1.6rem;
+  min-height: 6rem;
+}
+.tech-usage {
+  min-width: 0;
+}
+.tech-usage strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+.tech-usage a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--color-primary);
+  font-size: 0.94rem;
+  font-weight: 520;
+  min-height: 1.85rem;
+}
+.tech-usage a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tech-usage p {
+  color: var(--color-muted);
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.tech-list li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 1rem;
+  padding-block: 0.65rem 0.9rem;
+}
+.tech-list li > svg {
+  width: 100%;
+  height: auto;
+  margin-top: 0.15rem;
+}
+.tech-list p {
+  font-size: 0.94rem;
+}
+.tech-list {
+  padding-bottom: 0.7rem;
+}
+
+@container (width < 28rem) {
+  .tech-keys {
+    --columns: 5;
+  }
+  .tech-toolbar > div button {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+@container (width < 21rem) {
+  .tech-toolbar h3 {
+    font-size: 1.2rem;
+  }
+  .tech-keys {
+    margin-inline: -0.65rem;
+    padding: 0.4rem;
+    gap: 0.28rem;
+  }
+  .tech-keys button {
+    font-size: 0.625rem;
+    height: 2.95rem;
+  }
+}
