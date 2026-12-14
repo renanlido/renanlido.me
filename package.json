@@ -9,6 +9,7 @@
     "test:portfolio": "node --import tsx --test tests/*.test.mjs tests/*.test.ts",
     "blog:prepare": "node --import tsx scripts/prepare-article.ts",
     "blog:preview": "node --import tsx scripts/preview-article.ts",
+    "blog:substack": "node --import tsx scripts/substack-cli.ts",
     "lint": "eslint .",
     "prepare": "husky"
   },

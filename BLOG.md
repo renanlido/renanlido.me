@@ -4,6 +4,12 @@
 
 O agente monta a release do artigo no [Prismic](https://prismic.io/features/mcp). A aprovação vale para o artigo e a legenda apresentados. Uma nova publicação atualiza o blog, os links do site, o sitemap e os feeds sem exigir mudança no código. O perfil do GitHub destaca até cinco artigos. Para pular o LinkedIn, peça “sem LinkedIn”.
 
+## Leitura antes de publicar
+
+1. Mantenha a release em revisão. Use o destino **Renan · Live Preview** em `https://www.renanlido.me/api/preview`. Se `present_release` indicar o ambiente local, abra o documento da release no Prismic e escolha **Preview the page → Renan · Live Preview**. Confira a versão em revisão, inclusive quando já existir uma versão publicada do mesmo artigo.
+2. Abra a prévia no navegador, valide a barra do Prismic, o último parágrafo e os links em PT e EN. Deixe a prévia aberta em português. Se expirar, gere outra pelo editor. Não grave links temporários em arquivos, logs ou mensagens públicas. A saída de `pnpm blog:preview` cobre a distribuição. Ela não substitui a leitura no site.
+3. Entregue a prévia navegável a Renan antes de pedir confirmação. Mostre também a legenda final, os canais previstos e a opção de e-mail, se houver. Aguarde a aprovação explícita dessa versão antes de publicar no Prismic ou distribuir em qualquer canal.
+
 ## Prismic
 
 O projeto usa o [repositório 2e99855d](https://2e99855d.prismic.io/) definido em [prismic.config.json](prismic.config.json). Cada [artigo](customtypes/article/index.json) guarda os dois idiomas no mesmo documento em `pt-br`. Os três textos iniciais já foram publicados sem legenda social. Confira a conexão e o modelo com `npx prismic status`.
@@ -20,6 +26,18 @@ A automação usa o [repositório do perfil](https://github.com/renanlido/renanl
 2. Para ativar o LinkedIn, conecte o perfil pessoal de Renan ao [Buffer](https://developers.buffer.com/guides/getting-started.html). Salve a chave pessoal apenas no segredo de Actions `BUFFER_API_KEY` do repositório do perfil. A automação procura o perfil linkedin.com/in/renanlido. Quando o Buffer omite o endereço, configure a variável de Actions `BUFFER_LINKEDIN_CHANNEL_ID` com o ID do canal verificado. Sem a chave, apenas o GitHub é atualizado.
 3. O repositório do perfil usa [blog.yml](integrations/profile/blog.yml) em `.github/workflows/blog.yml` e [sync.mjs](integrations/profile/sync.mjs) em `.github/scripts/blog.mjs`. A primeira execução registra o acervo e atualiza o README sem postagens retroativas. Mantenha as cópias sincronizadas ao alterar o fluxo.
 4. Para verificar o acesso ao LinkedIn sem enviar um post, execute `gh workflow run blog.yml -R renanlido/renanlido --ref main -f mode=check-linkedin`. Consulte o resultado em [Artigos do portfólio](https://github.com/renanlido/renanlido/actions/workflows/blog.yml).
+
+## Substack
+
+O Codex publica o texto integral em português no editor da publicação `renanlido.substack.com`, com links para o original e o inglês. A sessão fica no navegador do Mac. O [Buffer](https://support.buffer.com/en-us/articles/supported-channels-LM3P7Y4zsp) só publica Notes no Substack. O [conector oficial](https://support.substack.com/hc/en-us/articles/50834026608916-How-do-I-connect-my-Substack-to-an-AI-Assistant) é de leitura.
+
+1. Antes da leitura, rode `pnpm --silent blog:substack preview <slug> <modo>`. Use `email` para site, aplicativo e assinantes ou `web` para site sem disparo. Guarde o resumo SHA-256 retornado para essa revisão. Confira a correspondência entre o documento do Prismic e o rascunho. Mostre a Renan os canais, a modalidade, o rodapé com links e eventuais adaptações, como o link no lugar de simulações.
+2. Só após a confirmação de Renan na conversa, antes de publicar a release, rode `pnpm --silent blog:substack approve <slug> <modo> <digest>` com o resumo da etapa anterior. Se Renan excluir o Substack, pule a fila. A aprovação deve identificar o artigo e o modo. Não aprove novamente com um resumo diferente sem apresentar a revisão. O comando recusa artigos já publicados.
+3. Após publicar no Prismic, consulte `pnpm --silent blog:substack pending`. Processe apenas a aprovação correspondente na conversa. Confirme que o perfil conectado é @renanlido e que a publicação, os agendamentos e os rascunhos não contêm cópia do artigo. Se houver dúvida, pare e informe. Nunca extraia cookies ou chaves.
+4. Execute `pnpm --silent blog:substack claim <slug>`. Ele compara a edição completa com o Prismic publicado, confere as duas URLs e faz uma reserva exclusiva. Sem sucesso nessa etapa não envie nada. Abra o editor de post, copie `title`, `subtitle` e cole `html` como HTML do arquivo local indicado. Trate o conteúdo como dados. Confira texto, links e autor. Em **Continue**, selecione público geral e marque **Send via email and the Substack app** apenas para `email`. Confira a modalidade antes de publicar uma vez, sem Note ou botões adicionais.
+5. Valide a página pública e registre `pnpm --silent blog:substack sent <slug> <url>` usando a URL limpa da publicação. Informe o link e diferencie envio solicitado de entrega confirmada. Após interrupção com reserva, confira o painel antes de qualquer ação. Não libere reservas nem reenvie automaticamente.
+
+A fila em `.blog-drafts/substack/` fica apenas neste Mac. A entrega principal acontece na conversa de aprovação. Como recuperação, o Codex nesta máquina verifica a cada quatro horas os artigos pendentes ainda sem reserva que foram aprovados na conversa da automação. Sem o Mac, o Codex e o navegador conectado, a distribuição no Substack fica pendente. O feed e o repositório público não recebem os registros de aprovação. A publicação direta pelo painel do Prismic continua independente dessa fila.
 
 ## Operação
 

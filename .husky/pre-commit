@@ -1,1 +1,5 @@
+if ! git diff --cached --quiet --diff-filter=ACMRT -- ':(glob)**/.env*' ':(glob)**/.blog-drafts/**' ':(glob)**/.vercel/**' '*.pem' '*.key' ':(exclude,top).env.example'; then
+  echo 'Commit bloqueado. Retire do índice os arquivos de ambiente, chaves e rascunhos privados.' >&2
+  exit 1
+fi
 pnpm lint-staged
