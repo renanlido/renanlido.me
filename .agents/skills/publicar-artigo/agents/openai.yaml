@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Publicar artigo'
+  short_description: 'Artigos bilíngues com mídia, prévia e aprovação'
+  default_prompt: 'Use $publicar-artigo para preparar meu artigo com mídia, abrir o Live Preview e aguardar minha aprovação antes de publicar.'
