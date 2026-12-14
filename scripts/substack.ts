@@ -9,6 +9,7 @@ import {
 import { join } from 'node:path';
 import { z } from 'zod';
 import { articleSchema, type Post } from '../src/lib/article';
+import { editorialMedia } from '../src/lib/editorial-media';
 import { site } from '../src/lib/site';
 
 export const delivery = z.enum(['web', 'email']);
@@ -80,6 +81,26 @@ export function edition(input: Post, mode: z.infer<typeof delivery>) {
         );
     }
   });
+  const media = editorialMedia(post);
+  if (media) {
+    const picture =
+      '<img src="' +
+      escape(media.image) +
+      '" alt="' +
+      escape(post.title.pt) +
+      '" />';
+    body.unshift(
+      '<figure>' +
+        (media.video
+          ? '<a href="' +
+            escape(media.video) +
+            '">' +
+            picture +
+            '</a><figcaption>Assista à demonstração</figcaption>'
+          : picture) +
+        '</figure>',
+    );
+  }
   if (post.product)
     body.push(
       '<p>' + link(site.plcware + 'pt', 'Experimente o PLCWare') + '</p>',
@@ -138,10 +159,13 @@ export class SubstackQueue {
       throw new Error('Artigo já publicado. Sem envio retroativo.');
     if (edition(post, mode).digest !== digest)
       throw new Error('A edição mudou. Revise novamente.');
-    const dir = this.folder(post.slug);
+    this.receive(post.slug, { mode, digest });
+  }
+  receive(slug: string, approved: z.infer<typeof approval>) {
+    const dir = this.folder(slug);
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
     mkdirSync(dir, { mode: 0o700 });
-    record(join(dir, 'approval.json'), { mode, digest });
+    record(join(dir, 'approval.json'), approval.parse(approved));
   }
   claim(live: Post) {
     const dir = this.folder(live.slug);

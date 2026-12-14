@@ -94,3 +94,67 @@ test('dados da fila são privados e alterações após aprovação exigem nova l
   };
   assert.throws(() => edition(copy, 'web'));
 });
+
+test('nova capa aparece no blog, no feed e no Substack sem mudar o acervo', async () => {
+  const { editorialMedia, requireMedia } =
+    await import('../src/lib/editorial-media');
+  const { jsonFeed } = await import('../src/lib/feed');
+  const image = 'https://images.prismic.io/2e99855d/capa.png';
+  const item = { ...post, image };
+  assert.equal(editorialMedia(post), undefined);
+  assert.throws(() => requireMedia(post));
+  assert.equal(jsonFeed([item]).items[0].image, image);
+  assert.equal(jsonFeed([post]).items[0].image, undefined);
+  const copy = edition(item, 'web');
+  assert.ok(copy.html.startsWith('<figure>'));
+  assert.ok(copy.html.includes(image));
+  assert.notEqual(copy.digest, review.digest);
+  const video = 'https://2e99855d.cdn.prismic.io/2e99855d/demo.mp4';
+  const demo = { ...item, references: [{ href: video, label: 'Demo' }] };
+  assert.equal(jsonFeed([demo]).items[0]._renan.video, video);
+  assert.match(edition(demo, 'web').html, /demo\.mp4/);
+});
+
+test('outra máquina encontra apenas a versão aprovada, publicada e sem reserva', async () => {
+  const { marker, pendingReviews } = await import('../scripts/editorial-lock');
+  const image = 'https://images.prismic.io/2e99855d/capa.png';
+  const live = { ...post, image };
+  const { digest, mode } = edition(live, 'web');
+  const name = marker(live.slug);
+  const data = new Map([[name, JSON.stringify({ digest, mode })]]);
+  assert.ok(!name.includes(live.slug));
+  assert.deepEqual(pendingReviews([], data), []);
+  assert.deepEqual(pendingReviews([live], data), [
+    { slug: live.slug, digest, mode },
+  ]);
+  assert.throws(() =>
+    pendingReviews([{ ...live, image: image.replace('capa', 'nova') }], data),
+  );
+  data.set(name + '_LOCK', digest);
+  assert.deepEqual(pendingReviews([live], data), []);
+});
+
+test('a revisão bloqueia mídia ausente, com conteúdo incompatível ou acima do limite', async () => {
+  const { verifyMedia } = await import('../src/lib/editorial-media');
+  const item = {
+    ...post,
+    image: 'https://images.prismic.io/2e99855d/demo.jpg',
+  };
+  await verifyMedia(
+    item,
+    async () =>
+      new Response(null, {
+        headers: { 'content-type': 'image/jpeg', 'content-length': '1500' },
+      }),
+  );
+  for (const headers of [
+    { 'content-type': 'image/jpeg', 'content-length': '15000000' },
+    { 'content-type': 'text/html', 'content-length': '1234' },
+  ])
+    await assert.rejects(
+      verifyMedia(item, async () => new Response(null, { headers })),
+    );
+  await assert.rejects(
+    verifyMedia(item, async () => new Response(null, { status: 404 })),
+  );
+});

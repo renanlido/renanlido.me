@@ -2,6 +2,7 @@ import type { Locale } from '@/i18n/routing';
 import type { Post } from './article';
 import { getPosts } from './blog';
 import { pageUrls } from './seo';
+import { editorialMedia } from './editorial-media';
 import { site } from './site';
 
 function escapeXml(value: string) {
@@ -60,8 +61,10 @@ export function jsonFeed(posts: Post[]) {
     language: 'pt-BR',
     items: posts.map((post) => {
       const urls = pageUrls('/blog/' + post.slug);
+      const media = editorialMedia(post);
       return {
         id: urls.pt,
+        image: media?.image,
         url: urls.pt,
         title: post.title.pt,
         content_text: post.description.pt,
@@ -71,6 +74,7 @@ export function jsonFeed(posts: Post[]) {
           title_en: post.title.en,
           url_en: urls.en,
           linkedin: post.linkedin,
+          video: media?.video,
         },
       };
     }),

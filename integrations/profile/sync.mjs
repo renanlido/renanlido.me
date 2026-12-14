@@ -101,7 +101,7 @@ async function bufferQuery(key, query, variables, request) {
   return result.data;
 }
 
-export async function findLinkedIn(key, channelId, request = fetch) {
+async function linkedInTarget(key, channelId, request = fetch) {
   const { account } = await bufferQuery(
     key,
     'query Organizations { account { organizations { id } } }',
@@ -132,7 +132,7 @@ export async function findLinkedIn(key, channelId, request = fetch) {
           ? /^(https:\/\/)?(www\.)?linkedin\.com\/in\/renanlido\/?$/i.test(url)
           : channel.id === channelId
       )
-        matches.push(channel.id);
+        matches.push({ channel: channel.id, organizationId: org.id });
     }
   }
   if (matches.length !== 1)
@@ -142,7 +142,91 @@ export async function findLinkedIn(key, channelId, request = fetch) {
   return matches[0];
 }
 
-export async function sendLinkedIn(text, { key, channel }, request = fetch) {
+export async function findLinkedIn(key, channelId, request = fetch) {
+  return (await linkedInTarget(key, channelId, request)).channel;
+}
+
+export async function uploadMedia(
+  item,
+  { key, organizationId },
+  request = fetch,
+) {
+  const image = item.image;
+  const video = item._renan?.video;
+  if (
+    !key ||
+    !organizationId ||
+    typeof image !== 'string' ||
+    !/^https:\/\/images\.prismic\.io\/2e99855d\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(
+      image,
+    ) ||
+    (video !== undefined &&
+      (typeof video !== 'string' ||
+        !/^https:\/\/2e99855d\.cdn\.prismic\.io\/[\w./-]+\.mp4$/i.test(video)))
+  )
+    throw new Error(
+      'Mídia ausente ou inválida. Confira o artigo antes de divulgar.',
+    );
+  const source = video ?? image;
+  const type = video ? 'video' : 'image';
+  const ext = source.split('.').at(-1).toLowerCase();
+  const mime = type + '/' + (ext === 'jpg' ? 'jpeg' : ext);
+  const limit = video ? 95_000_000 : 10_000_000;
+  const response = await request(source, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(60000),
+  });
+  if (
+    !response.ok ||
+    !response.body ||
+    response.headers.get('content-type')?.split(';')[0] !== mime ||
+    Number(response.headers.get('content-length')) > limit
+  )
+    throw new Error('Mídia incompatível ou indisponível.');
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.length;
+    if (size > limit) throw new Error('Mídia excede o limite.');
+    chunks.push(chunk);
+  }
+  if (!size) throw new Error('Mídia vazia.');
+  const encode = (value) => Buffer.from(value).toString('base64');
+  const result = await request('https://uploads.buffer.com/uploads', {
+    method: 'POST',
+    redirect: 'error',
+    signal: AbortSignal.timeout(90000),
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Tus-Resumable': '1.0.0',
+      'Content-Type': 'application/offset+octet-stream',
+      'Upload-Length': String(size),
+      'Upload-Metadata':
+        'filename ' +
+        encode('article.' + ext) +
+        ',organizationId ' +
+        encode(organizationId),
+    },
+    body: Buffer.concat(chunks),
+  });
+  if (result.status !== 201)
+    throw new Error('Buffer recusou a mídia. HTTP ' + result.status);
+  const asset = await result.json();
+  if (
+    asset.status !== 'ready' ||
+    asset.type !== type ||
+    typeof asset.id !== 'string' ||
+    !asset.id
+  )
+    throw new Error('Buffer não confirmou a mídia.');
+  return { [type]: { id: asset.id } };
+}
+
+export async function sendLinkedIn(
+  text,
+  { key, channel, asset },
+  request = fetch,
+) {
   if (!key || !channel)
     throw new Error('Configure o canal do LinkedIn no Buffer.');
   const data = await bufferQuery(
@@ -152,6 +236,7 @@ export async function sendLinkedIn(text, { key, channel }, request = fetch) {
       input: {
         text,
         channelId: channel,
+        ...(asset && { assets: [asset] }),
         mode: 'shareNow',
         schedulingType: 'automatic',
       },
@@ -164,13 +249,14 @@ export async function sendLinkedIn(text, { key, channel }, request = fetch) {
   return id;
 }
 
-export async function distribute(items, previous, persist, send) {
+export async function distribute(items, previous, persist, send, prepare) {
   const state = { ...previous };
   if (previous === null) {
     await persist(Object.fromEntries(items.map(({ id }) => [id, 'baseline'])));
     return;
   }
-  for (const { id, url, _renan } of [...items].reverse()) {
+  for (const item of [...items].reverse()) {
+    const { id, url, _renan } = item;
     if (Object.hasOwn(state, id)) continue;
     const caption = _renan.linkedin?.trim();
     if (!caption || !send) {
@@ -178,9 +264,10 @@ export async function distribute(items, previous, persist, send) {
       await persist(state);
       continue;
     }
+    const asset = await prepare?.(item);
     state[id] = 'reserved';
     await persist(state);
-    state[id] = await send(caption + '\n\n' + url);
+    state[id] = await send(caption + '\n\n' + url, asset);
     await persist(state);
   }
 }
@@ -238,9 +325,9 @@ async function run() {
   const hasNewCaption =
     previous &&
     items.some((item) => !previous[item.id] && item._renan.linkedin?.trim());
-  const channel =
+  const target =
     key && hasNewCaption
-      ? await findLinkedIn(key, process.env.BUFFER_LINKEDIN_CHANNEL_ID)
+      ? await linkedInTarget(key, process.env.BUFFER_LINKEDIN_CHANNEL_ID)
       : null;
   if (!key)
     console.warn(
@@ -250,7 +337,14 @@ async function run() {
     items,
     previous,
     (state) => commit(stateFile, JSON.stringify(state, null, 2) + '\n'),
-    channel ? (text) => sendLinkedIn(text, { key, channel }) : null,
+    target
+      ? (text, asset) =>
+          sendLinkedIn(text, { key, channel: target.channel, asset })
+      : null,
+    target
+      ? (item) =>
+          uploadMedia(item, { key, organizationId: target.organizationId })
+      : undefined,
   );
 }
 

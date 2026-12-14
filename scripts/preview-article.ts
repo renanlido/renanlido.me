@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseFeed, renderProfile } from '../integrations/profile/sync.mjs';
+import { requireMedia, verifyMedia } from '../src/lib/editorial-media';
 import { articleSchema } from '../src/lib/article';
 import { jsonFeed } from '../src/lib/feed';
 import { posts } from '../src/content/posts';
@@ -10,6 +11,12 @@ async function preview() {
   const article = file
     ? articleSchema.parse(JSON.parse(readFileSync(file, 'utf8')))
     : null;
+  if (article) {
+    await verifyMedia(article);
+    const { image, video } = requireMedia(article);
+    console.log('Capa do site e do Substack', image);
+    if (article.linkedin) console.log('Anexo do LinkedIn', video ?? image);
+  }
   const current = article
     ? jsonFeed(
         [article, ...posts.filter((post) => post.slug !== article.slug)].sort(

@@ -31,7 +31,7 @@ Variáveis (`.env`):
 
 ## Blog e distribuição
 
-O [guia de publicação](BLOG.md) cobre o Prismic, as prévias e o envio para LinkedIn e GitHub. O blog lê os artigos publicados no [Prismic](https://2e99855d.prismic.io/) por padrão. `PRISMIC_REPOSITORY` permite substituir o identificador de `prismic.config.json`. O token de leitura `PRISMIC_ACCESS_TOKEN` só é necessário para APIs privadas.
+O [guia de publicação](BLOG.md) cobre a revisão de mídia no Prismic e o envio ao LinkedIn, GitHub e Substack por [diferentes agentes](BLOG.md#publicar-com-qualquer-agente). O blog lê os artigos publicados no [Prismic](https://2e99855d.prismic.io/) por padrão. `PRISMIC_REPOSITORY` permite substituir o identificador de `prismic.config.json`. O token de leitura `PRISMIC_ACCESS_TOKEN` só é necessário para APIs privadas.
 
 ## Verificação
 

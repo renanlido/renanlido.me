@@ -205,3 +205,89 @@ test('só escolhe automaticamente o perfil de Renan e recusa contas ambíguas', 
     'canal',
   );
 });
+
+test('Buffer recebe mídia pronta, sem enviar a chave para o CDN', async () => {
+  const { uploadMedia } = await import('../integrations/profile/sync.mjs');
+  const image = 'https://images.prismic.io/2e99855d/capa.png';
+  const calls = [];
+  const request = async (url, init) => {
+    calls.push(url);
+    if (url === image) {
+      assert.equal(init.headers?.Authorization, undefined);
+      return new Response('image', {
+        headers: { 'content-type': 'image/png' },
+      });
+    }
+    assert.equal(init.headers.Authorization, 'Bearer teste');
+    if (url === 'https://uploads.buffer.com/uploads') {
+      assert.equal(init.headers['Upload-Length'], '5');
+      return Response.json(
+        { status: 'ready', type: 'image', id: 'capa' },
+        { status: 201 },
+      );
+    }
+    assert.deepEqual(JSON.parse(init.body).variables.input.assets, [
+      { image: { id: 'capa' } },
+    ]);
+    return Response.json({ data: { createPost: { post: { id: 'feito' } } } });
+  };
+  const cfg = { key: 'teste', channel: 'perfil', organizationId: 'org' };
+  const asset = await uploadMedia({ image }, cfg, request);
+  await sendLinkedIn('publicação', { ...cfg, asset }, request);
+  assert.deepEqual(calls, [
+    image,
+    'https://uploads.buffer.com/uploads',
+    'https://api.buffer.com',
+  ]);
+});
+
+test('sem mídia ou com upload rejeitado não há reserva nem publicação de texto puro', async () => {
+  const { uploadMedia } = await import('../integrations/profile/sync.mjs');
+  const deny = async () => assert.fail('chamada indevida');
+  const cfg = { key: 'teste', organizationId: 'org' };
+  for (const image of [
+    undefined,
+    'https://outro.example/test.png',
+    'https://images.prismic.io/2e99855d/test.png?token=x',
+  ]) {
+    await assert.rejects(uploadMedia({ image }, cfg, deny), /mídia/i);
+  }
+  await assert.rejects(
+    distribute([latest], {}, deny, deny, async () => {
+      throw Error('upload falhou');
+    }),
+    /upload falhou/,
+  );
+});
+
+test('vídeo tem prioridade, a reserva ocorre só após upload e o texto leva o link do artigo', async () => {
+  const { uploadMedia } = await import('../integrations/profile/sync.mjs');
+  const image = 'https://images.prismic.io/2e99855d/thumb.jpg';
+  const video = 'https://2e99855d.cdn.prismic.io/2e99855d/clip.mp4';
+  const item = { ...latest, image, _renan: { ...latest._renan, video } };
+  const status = [];
+  const fake = async (url, init) => {
+    if (url === video) {
+      assert.equal(init.headers, undefined);
+      return new Response('mp4', { headers: { 'content-type': 'video/mp4' } });
+    }
+    assert.equal(url, 'https://uploads.buffer.com/uploads');
+    status.push('upload');
+    return Response.json(
+      { id: 'clip', type: 'video', status: 'ready' },
+      { status: 201 },
+    );
+  };
+  await distribute(
+    [item],
+    {},
+    async (state) => status.push(state[item.id]),
+    async (text, asset) => {
+      assert.equal(text, item._renan.linkedin + '\n\n' + item.url);
+      assert.deepEqual(asset, { video: { id: 'clip' } });
+      return 'post';
+    },
+    (entry) => uploadMedia(entry, { organizationId: 'org', key: 'test' }, fake),
+  );
+  assert.deepEqual(status, ['upload', 'reserved', 'post']);
+});

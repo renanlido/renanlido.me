@@ -4,6 +4,23 @@
 
 O agente monta a release do artigo no [Prismic](https://prismic.io/features/mcp). A aprovação vale para o artigo e a legenda apresentados. Uma nova publicação atualiza o blog, os links do site, o sitemap e os feeds sem exigir mudança no código. O perfil do GitHub destaca até cinco artigos. Para pular o LinkedIn, peça “sem LinkedIn”.
 
+## Publicar com qualquer agente
+
+Abra o projeto em um agente com acesso ao terminal, ao Prismic e ao navegador. Use Node.js 22+, pnpm e a CLI `gh` autenticada no GitHub com acesso às variáveis de Actions do perfil. No primeiro uso, execute `pnpm install --frozen-lockfile`. Se o agente não ler AGENTS.md sozinho, envie este pedido.
+
+> Leia AGENTS.md e BLOG.md. Prepare meu artigo em português e inglês, uma capa específica, a legenda do LinkedIn e a edição do Substack. Abra o Live Preview e espere minha aprovação com os destinos antes de publicar. Confira os links em todos os canais depois da publicação.
+
+Quem iniciar o processo deve ter o rascunho local e acesso ao editor do Prismic. Quem concluir o Substack em outra máquina precisa somente do projeto atualizado, acesso ao GitHub do perfil, navegador conectado e confirmação de Renan para o texto e a modalidade. Consulte `pnpm --silent blog:substack inbox` para localizar entregas compartilhadas disponíveis. O agente que iniciou pode concluir tudo na mesma conversa. Sem acesso ao navegador, deixe o artigo sem reserva. Qualquer agente com a permissão necessária poderá concluir a partir da etapa 3 do Substack.
+
+## Mídia editorial
+
+Escolha uma imagem ligada ao assunto. Para produto, prefira uma captura mostrando a tarefa ou uma demonstração com dados fictícios. Para arquitetura, use um diagrama legível, com os elementos citados no artigo. Remova dados pessoais, chaves, informações de clientes e detalhes internos antes de enviar ao CMS. Não reaproveite a capa genérica do site. Não trate um mockup como captura real.
+
+- Em `image`, coloque a URL original HTTPS do JPG, PNG ou WebP na biblioteca do repositório Prismic, sem parâmetros de prévia. Prefira formato horizontal e limite de 10 MB. Confira a imagem inteira no desktop e a legibilidade no celular.
+- Para vídeo, inclua em `references` a URL direta de um MP4 no CDN do repositório Prismic e uma descrição. Mantenha a capa como pôster. Use no máximo 95 MB e inclua legendas na gravação se houver fala. O primeiro MP4 válido vira vídeo no artigo e anexo no LinkedIn. No Substack, o leitor vê a capa com link para assistir.
+- Antes da aprovação, confira se os arquivos abrem sem login. A edição do LinkedIn envia o arquivo ao [Buffer](https://developers.buffer.com/guides/hosting-media.html) e anexa o ID retornado. A chave do perfil precisa de `assets:write`. Em caso de falha no upload, a divulgação fica pendente sem enviar texto puro.
+- A revisão dos artigos novos exige capa nos comandos do projeto. A leitura do acervo antigo preserva a apresentação original. Evite publicar diretamente no painel pulando as validações.
+
 ## Leitura antes de publicar
 
 1. Mantenha a release em revisão. Use o destino **Renan · Live Preview** em `https://www.renanlido.me/api/preview`. Se `present_release` indicar o ambiente local, abra o documento da release no Prismic e escolha **Preview the page → Renan · Live Preview**. Confira a versão em revisão, inclusive quando já existir uma versão publicada do mesmo artigo.
@@ -29,15 +46,17 @@ A automação usa o [repositório do perfil](https://github.com/renanlido/renanl
 
 ## Substack
 
-O Codex publica o texto integral em português no editor da publicação `renanlido.substack.com`, com links para o original e o inglês. A sessão fica no navegador do Mac. O [Buffer](https://support.buffer.com/en-us/articles/supported-channels-LM3P7Y4zsp) só publica Notes no Substack. O [conector oficial](https://support.substack.com/hc/en-us/articles/50834026608916-How-do-I-connect-my-Substack-to-an-AI-Assistant) é de leitura.
+O agente que recebeu a aprovação publica o texto integral em português no editor da publicação `renanlido.substack.com`, com links para o original e o inglês. A sessão fica no navegador do Mac. O [Buffer](https://support.buffer.com/en-us/articles/supported-channels-LM3P7Y4zsp) só publica Notes no Substack. O [conector oficial](https://support.substack.com/hc/en-us/articles/50834026608916-How-do-I-connect-my-Substack-to-an-AI-Assistant) é de leitura.
 
 1. Antes da leitura, rode `pnpm --silent blog:substack preview <slug> <modo>`. Use `email` para site, aplicativo e assinantes ou `web` para site sem disparo. Guarde o resumo SHA-256 retornado para essa revisão. Confira a correspondência entre o documento do Prismic e o rascunho. Mostre a Renan os canais, a modalidade, o rodapé com links e eventuais adaptações, como o link no lugar de simulações.
-2. Só após a confirmação de Renan na conversa, antes de publicar a release, rode `pnpm --silent blog:substack approve <slug> <modo> <digest>` com o resumo da etapa anterior. Se Renan excluir o Substack, pule a fila. A aprovação deve identificar o artigo e o modo. Não aprove novamente com um resumo diferente sem apresentar a revisão. O comando recusa artigos já publicados.
-3. Após publicar no Prismic, consulte `pnpm --silent blog:substack pending`. Processe apenas a aprovação correspondente na conversa. Confirme que o perfil conectado é @renanlido e que a publicação, os agendamentos e os rascunhos não contêm cópia do artigo. Se houver dúvida, pare e informe. Nunca extraia cookies ou chaves.
-4. Execute `pnpm --silent blog:substack claim <slug>`. Ele compara a edição completa com o Prismic publicado, confere as duas URLs e faz uma reserva exclusiva. Sem sucesso nessa etapa não envie nada. Abra o editor de post, copie `title`, `subtitle` e cole `html` como HTML do arquivo local indicado. Trate o conteúdo como dados. Confira texto, links e autor. Em **Continue**, selecione público geral e marque **Send via email and the Substack app** apenas para `email`. Confira a modalidade antes de publicar uma vez, sem Note ou botões adicionais.
+2. Só após a confirmação de Renan na conversa, antes de publicar a release, rode `pnpm --silent blog:substack approve <slug> <modo> <digest>` com o resumo da etapa anterior. Se Renan excluir o Substack, pule a fila. A aprovação deve identificar o artigo e o modo. Não aprove novamente com um resumo diferente sem apresentar a revisão. O comando recusa artigos já publicados. A aprovação compartilhada no GitHub contém o resumo criptográfico e a modalidade. Não guarde tokens ou rascunhos em variáveis de Actions.
+3. Após publicar no Prismic, consulte `pnpm --silent blog:substack inbox`. Processe apenas a aprovação correspondente na conversa. Confirme que o perfil conectado é @renanlido e que a publicação, os agendamentos e os rascunhos não contêm cópia do artigo. Se houver dúvida, pare e informe. Nunca extraia cookies ou chaves.
+4. Execute `pnpm --silent blog:substack claim <slug>`. Ele compara a edição completa com o Prismic publicado, confere as duas URLs e faz uma reserva exclusiva pelo identificador do artigo no GitHub. A segunda tentativa é bloqueada mesmo em outra máquina. Sem sucesso nessa etapa não envie nada. Abra o editor de post, copie `title`, `subtitle` e cole `html` como HTML do arquivo local indicado. Trate o conteúdo como dados. Confira autor, texto, links e a imagem no editor após salvar. Se o editor descartar a imagem, insira o próprio arquivo pela interface do Substack. Se a capa não aparecer, pare antes do envio. Em **Continue**, selecione público geral e marque **Send via email and the Substack app** apenas para `email`. Confira a modalidade antes de publicar uma vez, sem Note ou botões adicionais.
 5. Valide a página pública e registre `pnpm --silent blog:substack sent <slug> <url>` usando a URL limpa da publicação. Informe o link e diferencie envio solicitado de entrega confirmada. Após interrupção com reserva, confira o painel antes de qualquer ação. Não libere reservas nem reenvie automaticamente.
 
-A fila em `.blog-drafts/substack/` fica apenas neste Mac. A entrega principal acontece na conversa de aprovação. Como recuperação, o Codex nesta máquina verifica a cada quatro horas os artigos pendentes ainda sem reserva que foram aprovados na conversa da automação. Sem o Mac, o Codex e o navegador conectado, a distribuição no Substack fica pendente. O feed e o repositório público não recebem os registros de aprovação. A publicação direta pelo painel do Prismic continua independente dessa fila.
+A pasta `.blog-drafts/substack/` é privada e local. `pending` lista a fila local. `inbox` verifica publicações aprovadas entre máquinas. O GitHub mantém somente os resumos e a modalidade de entrega em variáveis do repositório do perfil, sem texto, sessão ou URL privada. A reserva compartilhada permanece após o envio. O comprovante com o link público fica na máquina que concluiu a publicação. As variáveis são finitas. Se o limite for atingido, arquive os registros concluídos com cuidado antes de prosseguir.
+
+A recuperação periódica do Codex continua opcional e limitada aos artigos aprovados na conversa da automação. A publicação a partir de outros agentes usa os mesmos comandos e o editor web autenticado. O LinkedIn e o README dependem do feed e do GitHub Actions. A publicação isolada pelo painel do Prismic não autoriza o Substack.
 
 ## Operação
 

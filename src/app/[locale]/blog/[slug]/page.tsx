@@ -1,5 +1,6 @@
 import { getPreviewRef } from '@prismicio/next';
 import { ArrowLeft } from 'lucide-react';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { useLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -12,6 +13,7 @@ import { routing, type Locale } from '@/i18n/routing';
 import type { Post } from '@/lib/article';
 import { getPost, getPosts } from '@/lib/blog';
 import { blogPostingJsonLd, JsonLd, pageMetadata } from '@/lib/seo';
+import { editorialMedia } from '@/lib/editorial-media';
 import { site } from '@/lib/site';
 import { formatDate } from '@/lib/utils';
 
@@ -108,6 +110,7 @@ function PostBody({ post }: { post: Post }) {
 
 function PostView({ post }: { post: Post }) {
   const t = useTranslations('blog');
+  const media = editorialMedia(post);
   const project = cases.find((item) => item.article === post.slug);
   const locale = useLocale() as Locale;
 
@@ -148,7 +151,33 @@ function PostView({ post }: { post: Post }) {
         </p>
       </header>
 
-      <hr className="border-line my-10" />
+      {media ? (
+        <figure className="border-line my-9 overflow-hidden rounded-xl border">
+          {media.video ? (
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={media.image}
+              aria-label={post.title[locale]}
+              className="w-full"
+              src={media.video}
+            />
+          ) : (
+            <Image
+              unoptimized
+              priority
+              src={media.image}
+              width={1200}
+              height={675}
+              className="h-auto w-full"
+              alt={post.title[locale]}
+            />
+          )}
+        </figure>
+      ) : (
+        <hr className="border-line my-10" />
+      )}
 
       <PostBody post={post} />
 
